@@ -26,4 +26,4 @@ anteriores.
 
 ## Etapa 1 y versiones anteriores
 
-Pendiente de completar por los autores.
+Los cuadernos y programas anteriores se desarrollaron con asistencia de programación y redacción con herramientas de inteligencia artificial generativa.
