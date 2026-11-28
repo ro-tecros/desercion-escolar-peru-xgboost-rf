@@ -12,8 +12,6 @@ from comun_mejora import ROOT, OUT, LEVELS, CANONICAL, LABEL, label, read_json, 
 
 
 def rotulos_calibracion():
-    # La función de calibración reutilizada llevaba una descripción de su estudio
-    # original (2021–2022). Corregir solo el rótulo; a, b y predicciones no cambian.
     for pop in LEVELS:
         path = OUT / pop / "seleccion_antes_evaluar_2023.json"
         selection = read_json(path)

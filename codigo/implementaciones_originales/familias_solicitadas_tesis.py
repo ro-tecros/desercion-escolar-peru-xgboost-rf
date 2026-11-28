@@ -118,8 +118,6 @@ def detector_fit(x, xv, name, contamination):
         train_score, val_score = -model.score_samples(x), -model.score_samples(xv)
         saved = {"modelo": model, "familia": name}
     else:
-        # Se ajusta el detector one-class exacto sobre representantes uniformes
-        # de X; el regresor posterior sí se ajusta con todos los registros.
         gamma = median_gamma(x)
         indices = np.random.default_rng(SEED).choice(len(x), min(5000, len(x)), replace=False)
         model = OneClassSVM(nu=contamination, gamma=gamma, cache_size=256, tol=1e-3)
@@ -196,8 +194,6 @@ def fit_candidate(data, features, spec, year):
                 weights *= np.where(dt[:, 1] > 0, .25, 1.)
         weights /= weights.mean()
         params = control["modelo"].get_params()
-        # Conservar incluso el número de hilos del control nativo para que el
-        # contraste de detectores cambie únicamente las entradas o los pesos.
         params.update({"n_estimators": 600})
         model = LGBMRegressor(**params)
         model.fit(xt, y, sample_weight=weights, eval_set=[(xvt, val[TARGET].to_numpy())], eval_metric="rmse",

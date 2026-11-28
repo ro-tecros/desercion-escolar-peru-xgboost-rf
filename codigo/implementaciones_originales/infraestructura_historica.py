@@ -202,8 +202,6 @@ def _estado_matriz(frame, cantidades, orden_malo, orden_total=None):
         total = table[orden_total]
         other_columns = [c for c in table if c not in [orden_total, orden_malo]]
         other = table[other_columns].sum(axis=1, min_count=1)
-        # Un estado omitido no se convierte en cero; solo se deduce ausencia
-        # de aparatos malos cuando el total explícito reconcilia con otros estados.
         out.loc[total.gt(0) & bad.isna() & other.eq(total)] = 'SIN_APARATOS_MAL_ESTADO'
         out.loc[total.eq(0)] = 'SIN_INODOROS_O_LETRINAS'
     out.loc[bad.gt(0).fillna(False)] = 'CON_APARATOS_MAL_ESTADO'
@@ -214,7 +212,6 @@ def _predominante(frame, pregunta, mapping):
     selected = frame.loc[frame['CUADRO'].str.upper().eq(pregunta)].copy()
     marked = selected['TIPO'].str.upper().eq('X').fillna(False)
     counts = marked.groupby(selected['CODLOCAL']).sum()
-    # No se escoge arbitrariamente la primera fila de una matriz.
     selected = selected.loc[marked].copy()
     values = _categoria(selected['NUMERO'], mapping)
     out = _consenso(selected, values)
@@ -269,7 +266,6 @@ def _panel_anual(carpeta, anio):
         panel[c] = pd.Series(pd.NA, index=locals_index, dtype='string')
     panel['san_fis_fiscal'] = NO_RECOGIDO if anio <= 2020 else pd.NA
     if anio <= 2016:
-        # Computadoras conectadas no equivale a una pregunta directa de acceso.
         panel['acceso_internet'] = NO_RECOGIDO
     if anio <= 2017:
         panel['conectividad'] = NO_RECOGIDO
@@ -348,7 +344,6 @@ def _panel_anual(carpeta, anio):
         seat_fields = ['P501_18_5', 'P501_20_5', 'P501_22_5'] if anio == 2021 else ['P501_18_5', 'P501_19_5', 'P501_22_5']
         furniture = leer_tabla(carpeta, anio, 'Local_sec500.dbf' if anio <= 2022 else 'Loc_P501_Aulas.dbf', seat_fields + ['P501_23_1', 'P501_23_3', 'P501_23_4'])
         panel['carpeta'] = _deficit(furniture, seat_fields)
-        # El mantenimiento (23_3) no se confunde con sustitución/mal estado.
         panel['pizarra'] = _pizarras_aulas(furniture, None, 'P501_23_1', None, 'P501_23_4')
         sanitary_fields = ['P701_8_1', 'P701_9_1', 'P701_8_5', 'P701_9_5'] if anio == 2021 else ['P701_11_1', 'P701_12_2', 'P701_11_5', 'P701_12_6']
         sanitary = leer_tabla(carpeta, anio, 'Local_Sec700.dbf' if anio <= 2022 else 'Loc_P701_SsHh.dbf', sanitary_fields)

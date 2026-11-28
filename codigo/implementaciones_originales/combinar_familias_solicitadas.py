@@ -77,7 +77,6 @@ def main():
                          "componente": spec["nombre"], "peso_candidato": weight,
                          "elegible_frente_control": eligible, "mejora_RMSE_ambos_cortes": stable_rmse,
                          "mejora_MAE_ambos_cortes": stable_mae, **metric})
-            # Guardar las mezclas elegibles; las demás conservan sus métricas.
             if eligible and weight != 1:
                 pooled.to_csv(folder / f"{name}_pred.csv.gz", sep=";", index=False, compression="gzip")
     ranking = pd.DataFrame(rows).sort_values(["RMSE_pp", "MAE_pp"])

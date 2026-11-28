@@ -132,7 +132,6 @@ def candidates(family):
                 altered["desertores"] = -999
                 altered["retiro"] = 99999
                 assert np.allclose(p, mean_predict(bundle, altered), atol=1e-12, rtol=0)
-            # Dos leyes de conteo para cada media: permiten separar pérdida y distribución.
             frame = predframe(val, year, p, probability_zero(p, val[N], precision["kappa"]), name)
             frame["prob_cero_binomial"] = probability_zero(p, val[N])
             frame["kappa"] = precision["kappa"]

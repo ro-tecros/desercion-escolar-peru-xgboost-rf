@@ -81,7 +81,6 @@ def code_and_contract():
     put(PACK/'05_documentacion/variables_por_modelo.json',spec)
     templates=ROOT/'tmp/entrega_tesis_codigo_20261127'
     for src in templates.glob('*.py'):copy_file(src,PACK/'03_codigo/flujo_principal'/src.name)
-    # Funciones puras exactas del código aplicado: sin rutas al proyecto anterior.
     functions=[]
     for filename,names in [('historial_desercion.py',['merge_prior','build_history']),('contexto_actual_servicio.py',['derive'])]:
         text=(ROOT/filename).read_text(encoding='utf-8');tree=ast.parse(text)
@@ -285,7 +284,6 @@ CONSERVACIÓN
 La carpeta es una copia nueva y verificada. Los originales y las versiones anteriores permanecen en su lugar.
 '''
     docs=docs.replace('--anio2023','--anio 2023')
-    # Espaciado de párrafos de lectura, sin cambiar códigos, rutas ni nombres de archivo.
     for a,b in [('de55,62,73y78predictores','de 55, 62, 73 y 78 predictores'),('filas2024sin','filas de 2024 sin'),
                 ('660154filas','660154 filas'),('660154registros','660154 registros'),('52columnas','52 columnas'),
                 ('639704filas','639704 filas'),('83columnas=78X+objetivo+D+3claves','83 columnas = 78 X + objetivo + D + 3 claves'),

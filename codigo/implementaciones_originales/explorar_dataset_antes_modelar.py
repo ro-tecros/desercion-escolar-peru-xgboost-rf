@@ -201,7 +201,6 @@ def quality_tables(data, raw, meta):
         "coordenada_0_0_revisar": lat.eq(0) & lon.eq(0),
         "fuera_rectangulo_amplio_peru_revisar_no_borrar": ~lat.between(-19, 1) | ~lon.between(-82, -68),
     }.items()])
-    # Fechas publicadas en el archivo; no implican la fecha original de cada atributo.
     date_rows = []
     for col in ["fecha_act", "fechareg"]:
         for value, n in raw[col].value_counts(dropna=False).head(12).items():

@@ -117,7 +117,6 @@ def make_features(b):
     for col in [D, N, "retiro", "repetidor"]:
         out["hist_acum_" + col] = group[col].cumsum() - s[col]
     out["hist_tasa_acum_ponderada"] = out.hist_acum_desertores / out.hist_acum_total_alumnos.replace(0, np.nan)
-    # Acumular una serie desplazada evita dependencia numérica del valor contemporáneo.
     past_y = s[KEY].copy()
     past_y["lag_y"] = group[Y].shift(1).fillna(0)
     out["hist_tasa_acum_media"] = past_y.groupby(KEY, observed=True).lag_y.cumsum() / out.hist_n_anios.replace(0, np.nan)
@@ -163,7 +162,6 @@ def make_features(b):
         out[f"hist_acum_suavizada_{pseudo}"] = (out.hist_acum_desertores + pseudo * out.hist_prior_grado_ponderado) / (out.hist_acum_total_alumnos + pseudo)
         out[f"hist_lag1_suavizada_{pseudo}"] = (out.hist_lag1_desertores + pseudo * out.hist_prior_grado_ponderado) / (out.hist_lag1_total_alumnos + pseudo)
 
-    # Usar el orden real 1..4, no el prefijo 1-2/3/4/5 de las etiquetas fuente.
     cohort = b[KEY + [YEAR, Y, N]].copy()
     cohort["grado_eba"] += 1
     cohort[YEAR] += 1
@@ -293,8 +291,6 @@ def fit_recipe(recipe, train, blocks, categories):
 
 
 def predict_recipe(model, recipe, frame, blocks, categories):
-    # El promedio paralelo del bosque puede cambiar en ~1e-16 por el orden
-    # de suma. Predecir sus árboles en un hilo hace la recarga bit a bit.
     estimator = model.named_steps["modelo"]
     jobs = estimator.n_jobs if isinstance(estimator, RandomForestRegressor) else None
     try:

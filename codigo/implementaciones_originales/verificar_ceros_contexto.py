@@ -66,7 +66,6 @@ def run():
         assert not bundle["usa_etiqueta2019_para_ajustar"] and completed["sin_eval_set"]
         assert len(bundle["predictores"]) == 55 and not set([TARGET, "desertores", "retiro", "retiro_solo"]) & set(bundle["predictores"])
 
-    # Bloques de servicio completos: se conservan juntos sus grados.
     keys = pd.read_csv(ROOT / "exploracion_correlacion/claves_filas_2015_2023.csv", sep=";", usecols=["cod_mod", "anexo"], dtype="string")
     key = keys.loc[pred.fila_csv]
     groups, services = pd.factorize((key.cod_mod+"|"+key.anexo).to_numpy())

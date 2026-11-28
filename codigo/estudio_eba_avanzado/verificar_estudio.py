@@ -67,7 +67,6 @@ def run():
                  "tasa_predicha_agregada_pct": 100*np.dot(n,p)/n.sum()}
         errors.extend(abs(float(v)-float(table.loc[name,k])) for k,v in check.items())
     assert max(errors)<1e-10, max(errors)
-    # Rehacer la referencia ganadora desde los conteos crudos, sin leer las X.
     past = raw.loc[raw[YEAR] < 2023]
     group_keys = ["cod_mod", "anexo", "dsc_grado"]
     totals = past.groupby(group_keys)[[D, N]].sum().rename(columns={D:"past_D", N:"past_N"})

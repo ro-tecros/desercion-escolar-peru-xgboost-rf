@@ -162,7 +162,6 @@ def fit_model(name,year,data,features,precision):
                 if name == "BB_media_kappaX_alternada":
                     previous_precision = precision
                     precision = fit_dispersion(train,train_mu,precision["global_inicial"]["kappa"],initial=precision)
-                    # Conservar procedencia de la inicialización temporal.
                     precision["global_inicial"] = previous_precision["global_inicial"]
                     precision["fuentes_OOF"] = previous_precision["fuentes_OOF"]
                     objective.kappa = predict_kappa(precision,train)

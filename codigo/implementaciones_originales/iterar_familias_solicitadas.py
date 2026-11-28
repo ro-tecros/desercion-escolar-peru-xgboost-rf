@@ -112,8 +112,6 @@ def main():
                 write(path, {"estado": "error", "especificacion": spec, "error": str(exc), "detalle": traceback.format_exc()})
                 raise
             gc.collect()
-        # Solo la instancia que termina una familia escribe el resumen bajo
-        # petición explícita; dos procesos no reescriben simultáneamente tablas.
     print("Bloque terminado; checkpoints guardados.", flush=True)
 
 

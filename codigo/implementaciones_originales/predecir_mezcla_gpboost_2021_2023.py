@@ -1,4 +1,4 @@
-"""Cargar las recetas anuales de la prueba 2021–2023 sin volver a entrenar.
+"""Cargar las recetas anuales de la prueba 2021-2023 sin volver a entrenar.
 
 La entrada debe contener las 55 variables ya construidas con historia previa,
 además de cod_mod y anexo para GPBoost. No calcula historia desde datos crudos.

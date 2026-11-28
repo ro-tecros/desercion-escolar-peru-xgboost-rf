@@ -125,7 +125,7 @@ def main():
             try:
                 record = read(path)
             except json.JSONDecodeError:
-                continue  # El proceso de entrenamiento puede estar cerrando un checkpoint.
+                continue
             if record.get("estado") != "ok":
                 continue
             assert record["fuente_sha256"] == frozen["fuente_sha256"]

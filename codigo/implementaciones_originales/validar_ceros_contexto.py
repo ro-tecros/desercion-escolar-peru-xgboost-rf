@@ -71,8 +71,6 @@ def predict(bundle, data):
     mean_positive = np.clip(bundle["regresor"].predict(x), 0, 1)
     if bundle["clasificador"] is None:
         mean = mean_positive
-        # Referencia distribucional, no una identidad: supone independencia
-        # condicional y una probabilidad común dentro del grupo de N alumnos.
         probability_zero = np.exp(data[N].to_numpy()*np.log1p(-np.clip(mean, 1e-12, 1-1e-12)))
     else:
         probability_positive = bundle["clasificador"].predict_proba(x)[:, 1]

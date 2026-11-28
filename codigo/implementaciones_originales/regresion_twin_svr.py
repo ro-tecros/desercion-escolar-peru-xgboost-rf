@@ -2,7 +2,7 @@
 
 Basado en TSVR de Peng (2010), doi:10.1016/j.neunet.2009.07.002.
 Para cada cota se minimiza, multiplicando la pérdida por n:
-  0.5||H u-t||² + n*ridge/2 ||u||² + C sum(max(0, signo*(Hu-t))).
+  0.5||H u-t||2 + n*ridge/2 ||u||2 + C sum(max(0, signo*(Hu-t))).
 t=y-epsilon, signo=+1, para la función inferior; t=y+epsilon,
 signo=-1, para la superior. La regularización Tikhonov y el mapa Nyström
 de la aplicación son adaptaciones explícitas, no el kernel exacto original.

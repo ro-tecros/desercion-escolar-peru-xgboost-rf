@@ -1,6 +1,6 @@
 """Congela la selección en desarrollo, reajusta sin test y entrega una receta.
 
-El ajuste final lee solo el cache de 2015–2018. El panel de 2019 se abre
+El ajuste final lee solo el cache de 2015-2018. El panel de 2019 se abre
 después de guardar el modelo nuevo. 2019 ya había sido explorado y su nueva
 evaluación conserva esa condición; no se presenta como prueba externa nueva.
 """
@@ -56,8 +56,6 @@ def read_predictions(component, year):
 def freeze():
     FINAL.mkdir(parents=True, exist_ok=True)
     components = registry()
-    # Exigir la implementación y medición de todas las familias, no elegir
-    # silenciosamente solo aquellas cuyos ajustes alcanzaron a terminar.
     assert any(c["tipo"] == "nativo_contexto" for c in components), "Terminar el ciclo de contexto antes de congelar."
     controls = {year: pd.read_csv(OLD / f"validacion_fraccional_matricula_v1/modelos/{CONTROL}_val{year}_pred.csv.gz", sep=";") for year in FOLDS}
     baseline = pd.concat(list(controls.values()), ignore_index=True)
@@ -254,7 +252,6 @@ def predict_recipe(data, recipe_path=None):
 
 def evaluate():
     recipe = json.loads((FINAL / "receta_modelo_recomendado.json").read_text(encoding="utf-8"))
-    # No se llama al ajustador después de abrir estas etiquetas.
     saved = joblib.load(OLD / "historial_hasta_2019.joblib")
     data = saved["datos"]
     data["repetidores_fraccion_actual"] = data.repetidor/data[N]

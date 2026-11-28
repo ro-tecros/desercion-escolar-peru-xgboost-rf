@@ -13,7 +13,7 @@ Este código conserva los originales y los modelos de Secundaria. La nueva
 carpeta tiene su propio manifiesto; el manifiesto de la entrega original no
 se modifica para incorporar este estudio posterior.
 
-Se usan todas las 20.450 filas EBA de 2020–2023. Las etiquetas son originales.
+Se usan todas las 20.450 filas EBA de 2020-2023. Las etiquetas son originales.
 Se normaliza el orden semántico de los cuatro grados, sin reinterpretar los
 prefijos fuente 1-2/3/4/5 como grados consecutivos.
 La evaluación es retrospectiva y no acredita disponibilidad prospectiva de
@@ -21,4 +21,4 @@ los desenlaces históricos. 2024 no se usa por etiqueta incompleta.
 
 Las familias, configuraciones, criterios y huellas están fijados en
 protocolo_antes_modelar.json, generado antes de entrenar. El ganador se
-elige con 2021–2022 y se conserva al evaluar 2023.
+elige con 2021-2022 y se conserva al evaluar 2023.

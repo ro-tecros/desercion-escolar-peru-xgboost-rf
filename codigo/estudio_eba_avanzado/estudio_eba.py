@@ -66,13 +66,11 @@ def prepare():
     b = load_eba()
     matrix, blocks, cats, infra_map = make_features(b)
     all_x = blocks["historia_infra_previa"]
-    # Prueba 1: los desenlaces contemporáneos no intervienen en sus propias X.
     changed = b.copy()
     last = changed[YEAR].eq(2023)
     changed.loc[last, [D, Y, "retiro"]] = 0
     alternative, _, _, _ = make_features(changed)
     assert matrix.loc[last, all_x].equals(alternative.loc[last, all_x])
-    # Prueba 2: cambiar todo el futuro no cambia las X anteriores.
     changed = b.copy()
     for col in [D, N, "retiro", "repetidor", "alumno1", "alumno2"]:
         changed.loc[last, col] = changed.loc[last, col] * 2
@@ -320,7 +318,6 @@ def diagnostics(data, final, long, selection, chosen_name=None):
                                 pred_ponderada_pct=100*float(np.average(g.prediccion, weights=g[N])),
                                 real_ponderada_pct=100*float(np.average(g[Y], weights=g[N]))))
     save_csv(pd.DataFrame(calibration), OUT / f"calibracion_{tag}_2023.csv")
-    # Evolución del ganador ya fijado: no se vuelve a seleccionar con 2023.
     dev = pd.read_csv(OUT / "metricas_desarrollo_por_anio.csv", sep=";")
     chosen_scores = pd.concat([dev.loc[dev.modelo.eq(chosen)], final.loc[final.modelo.eq(chosen)]], ignore_index=True)
     save_csv(chosen_scores, OUT / f"evolucion_{tag}_fijado.csv")

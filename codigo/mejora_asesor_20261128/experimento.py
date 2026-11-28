@@ -1,11 +1,9 @@
-# [ASISTENCIA DE IA] Archivo escrito y ejecutado con Claude Code (Anthropic; modelo Claude Opus 5.5),
-# 28/11/2026, a partir de las instrucciones de los autores. Prompts utilizados: ver PROMPTS_IA.md en la raíz
-# del repositorio. Los autores son responsables de su revisión y validación.
+# Desarrollado con asistencia de IA (Claude Code, modelo Claude Opus 5.5). Prompts en PROMPTS_IA.md.
 """Sugerencias del asesor + variables de edad y contexto geográfico.
 
 Mismo protocolo que la clasificación vigente:
   - desarrollo temporal: validar 2021 y 2022 entrenando solo con años anteriores;
-  - selección por mayor AP media 2021–2022 (desempate AUC);
+  - selección por mayor AP media 2021-2022 (desempate AUC);
   - calibración sigmoide y umbral (máx. F1 macro, sensibilidad >= 0,50) solo con 2022;
   - 2023 (ya examinado antes) solo como comparación retrospectiva; la selección se
     guarda antes de calcular 2023 y no se modifica después.
@@ -41,18 +39,18 @@ from threadpoolctl import threadpool_limits
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "03_codigo/clasificacion_secundaria_eba"))
 sys.path.insert(0, str(ROOT / "03_codigo/mejora_clasificacion_20261127"))
-from comun_clasificacion import (ROW, YEAR, N, D, RATE, LABEL, SERVICE, LEVELS, metrics, calibrate_fit,  # noqa: E402
+from comun_clasificacion import (ROW, YEAR, N, D, RATE, LABEL, SERVICE, LEVELS, metrics, calibrate_fit,
                                  calibrated, save_csv, save_json, read_json, sha256, model_input,
                                  fit_model, raw_probability, confusion_metrics)
-from estudio_clasificacion import load_matrix  # noqa: E402
-from comun_mejora import choose_macro_threshold  # noqa: E402
+from estudio_clasificacion import load_matrix
+from comun_mejora import choose_macro_threshold
 
 OLD = ROOT / "04_resultados/clasificacion_secundaria_eba_20261127"
 PREV = ROOT / "04_resultados/mejora_clasificacion_correlaciones_20261127"
 OUT = ROOT / "04_resultados/mejora_asesor_edad_20261128"
 JOBS = max(1, min(12, (os.cpu_count() or 2) - 2))
 SEED = 42
-MAX_KERNEL_ROWS = 200_000  # SVM/Twin/One-Class: muestra estratificada fija del entrenamiento
+MAX_KERNEL_ROWS = 200_000
 
 EDAD_PREVIA = ["edad_disponible_lag1", "edad_grado_previa_disponible", "edad_grado_brecha_anios",
                "edad_lag1_fraccion_12menos", "edad_lag1_fraccion_16mas", "edad_lag1_fraccion_18mas",
@@ -72,7 +70,6 @@ def say(msg):
     print(f"[{now()}] {msg}", flush=True)
 
 
-# ----------------------------------------------------------------------------- datos
 def load(pop):
     data, blocks, cats = load_matrix(pop)
     cats = list(cats)
@@ -89,7 +86,6 @@ def load(pop):
             assert t.index.is_unique
             t2 = t.reindex(data.index)
             assert t2["cod_mod"].notna().all(), "filas sin insumo"
-            # misma fila de origen: claves y año coinciden
             assert (t2["cod_mod"].str.lstrip("0") == data["cod_mod"].astype("string").str.lstrip("0")).all()
             assert (t2["anexo"].astype(str) == data["anexo"].astype(str)).all()
             assert (t2[YEAR].astype(int) == data[YEAR].astype(int)).all()
@@ -103,14 +99,13 @@ def load(pop):
         sets["ampliado"] = base + EDAD_PREVIA + EDAD_ACTUAL + GEO_NUM + GEO_CAT
         sets["ampliado_sin_edad_actual"] = base + EDAD_PREVIA + GEO_NUM + GEO_CAT
     else:
-        sets["ampliado"] = base  # EBA: no hay tablas de edad/contexto preparadas
+        sets["ampliado"] = base
     forbidden = {ROW, D, RATE, LABEL, "hubo_desercion", "retiro", *SERVICE}
     for v in sets.values():
         assert not forbidden.intersection(v)
     return data, sets, cats
 
 
-# ----------------------------------------------------------------------------- candidatos
 def specs(pop):
     sec = pop == "secundaria"
     rf0 = dict(n_estimators=160, max_depth=14, min_samples_leaf=30, max_features="sqrt", bootstrap=True,
@@ -196,7 +191,7 @@ def twin_fit(Z, y, c1, c2, eps=1e-6):
 def twin_score(Z, u1, u2):
     d1 = np.abs(Z @ u1[:-1] + u1[-1]) / np.linalg.norm(u1[:-1])
     d2 = np.abs(Z @ u2[:-1] + u2[-1]) / np.linalg.norm(u2[:-1])
-    return d2 - d1  # mayor = más cerca del plano de la clase con deserción
+    return d2 - d1
 
 
 class Candidate:
@@ -247,7 +242,7 @@ class Candidate:
             elif k == "twin":
                 self.u1, self.u2 = twin_fit(Z, ys, p["c1"], p["c2"])
                 s = twin_score(Z, self.u1, self.u2)
-            else:  # ocsvm
+            else:
                 self.model = SGDOneClassSVM(nu=p["nu"], random_state=SEED, max_iter=2000, tol=1e-5).fit(Z[ys == 0])
                 s = -self.model.decision_function(Z)
             self.center, self.sd = float(np.median(s)), float(np.std(s) or 1.)
@@ -279,7 +274,6 @@ class Candidate:
         return expit((s - self.center) / self.sd)
 
 
-# ----------------------------------------------------------------------------- utilidades
 def pred_path(pop, name, year):
     return OUT / pop / "predicciones" / f"{name}_{year}.csv.gz"
 
@@ -338,7 +332,6 @@ def all_names(pop):
     return ["Control_RF"] + [s["id"] for s in specs(pop)] + [ENSEMBLE["id"]]
 
 
-# ----------------------------------------------------------------------------- etapas
 def protocol():
     path = OUT / "protocolo.json"
     if path.exists():
@@ -424,7 +417,7 @@ def final(pop, data, sets, cats, sel):
 
 
 def bootstrap(pop, sel, reps=1000):
-    """Diferencia seleccionado − original publicado, remuestreando servicios (cod_mod+anexo)."""
+    """Diferencia seleccionado - original publicado, remuestreando servicios (cod_mod+anexo)."""
     name = sel["seleccionado"]
     new = read_pred(pop, name, 2023).sort_index()
     pn = np.asarray(calibrated(new.prob_sin_calibrar, sel["calibradores"][name]), float)

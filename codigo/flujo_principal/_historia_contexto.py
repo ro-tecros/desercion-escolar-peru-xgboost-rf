@@ -41,7 +41,6 @@ def build_history(panel):
         d["hist_sum3_" + count] = pd.concat(lag_counts, axis=1).sum(axis=1, min_count=1)
     d["hist_tasa_ultimas3_ponderada"] = d["hist_sum3_desertores"] / d["hist_sum3_total_alumnos"]
 
-    # Enlace exacto con t-1; una observación t-2 no se hace pasar por t-1.
     lag_columns = [TARGET] + COUNTS
     lag = panel[KEY + [YEAR] + lag_columns].copy()
     lag[YEAR] += 1
@@ -52,14 +51,12 @@ def build_history(panel):
     d["hist_repetidor_tasa_lag1"] = d["hist_lag1_repetidor"] / d["hist_lag1_total_alumnos"]
     d["hist_delta_log_matricula"] = np.log1p(d["total_alumnos"]) - np.log1p(d["hist_lag1_total_alumnos"])
 
-    # Historia del servicio completo: todos sus grados en un año anterior.
     service = panel.groupby(SERVICE + [YEAR], observed=True, as_index=False)[COUNTS].sum()
     service["hist_servicio_tasa_lag1"] = service["desertores"] / service["total_alumnos"]
     service = service.rename(columns={c: "hist_servicio_" + c + "_lag1" for c in COUNTS})
     service[YEAR] += 1
     d = merge_prior(d, service, SERVICE + [YEAR])
 
-    # Referencia compartida estimada exclusivamente con años anteriores a cada fila.
     grade_keys = ["d_niv_mod", "dsc_grado"]
     grade = panel.groupby(grade_keys + [YEAR], observed=True, as_index=False).agg(
         n=(TARGET, "size"), suma_tasa=(TARGET, "sum"), desertores=("desertores", "sum"), matricula=("total_alumnos", "sum"))
@@ -87,7 +84,6 @@ def build_history(panel):
             d["hist_acum_desertores"] + pseudo * prior
         ) / (d["hist_acum_total_alumnos"] + pseudo)
 
-    # Trayectoria agregada del grado anterior; no identifica alumnos individuales.
     d["_grado_num"] = d["dsc_grado"].str.extract(r"^\s*(\d+)", expand=False).astype("int64")
     cohort = panel[SERVICE + ["dsc_grado", YEAR, TARGET, "total_alumnos"]].copy()
     cohort["_grado_num"] = cohort["dsc_grado"].str.extract(r"^\s*(\d+)", expand=False).astype("int64") + 1

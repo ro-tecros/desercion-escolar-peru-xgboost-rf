@@ -66,8 +66,6 @@ def main():
     if not args.parcial:
         assert not incomplete, incomplete
         assert len(twin) == 4
-    # Contraste del contexto de matrícula desde las claves y los conteos del CSV,
-    # sin llamar a la función que creó las ocho variables.
     context_path = RESULTS / "contexto_actual_servicio_hasta_2018.joblib"
     context_ok = False
     if context_path.exists():

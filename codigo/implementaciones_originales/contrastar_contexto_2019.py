@@ -1,6 +1,6 @@
 """Contraste retrospectivo 2019 del aporte de contexto y probabilidad de cero.
 
-Cada ajustador lee únicamente 2015–2018. Las iteraciones se fijan con el
+Cada ajustador lee únicamente 2015-2018. Las iteraciones se fijan con el
 prototipo de desarrollo de 2018. Evaluar es una fase posterior sin .fit().
 """
 from __future__ import annotations

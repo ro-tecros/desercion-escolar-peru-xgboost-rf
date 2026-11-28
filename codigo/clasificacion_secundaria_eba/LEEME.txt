@@ -1,6 +1,6 @@
 CLASIFICACIÓN NUEVA DE SECUNDARIA Y EBA AVANZADO
 
-Objetivo: predecir si un grupo servicio educativo × grado × año registra
+Objetivo: predecir si un grupo servicio educativo x grado x año registra
 al menos un desertor. Clase 1: D>0; clase 0: D=0.
 La probabilidad no es el porcentaje de alumnos que desertará ni identifica
 a un estudiante individual. No multiplicar esa probabilidad por matrícula.

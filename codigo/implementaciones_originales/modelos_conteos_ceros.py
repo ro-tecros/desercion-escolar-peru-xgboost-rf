@@ -92,8 +92,6 @@ class BetaBinomialObjective:
 
     def __call__(self, y_true, raw_prediction):
         gradient, hessian = beta_derivatives(raw_prediction, self.d, self.n, self.kappa)
-        # La verosimilitud puede no ser convexa en el logit. La curvatura se
-        # estabiliza explícitamente; el gradiente es el de la pérdida exacta.
         return gradient, np.maximum(hessian, 1e-5)
 
 
@@ -129,7 +127,6 @@ def fit_mean(name, year, data, features, precision=None):
         k_eb = estimate_eb["kappa"]
         train = add_empirical_bayes(train, k_eb)
         features = features+["hist_lag1_EB_estimado", "hist_acum_EB_estimado"]
-    # Solo entrenamiento define tipos, vocabulario y agregaciones aprendidas.
     transform, x, _ = prepare_matrices(train, train.iloc[:1], features)
     y, n = train[TARGET].to_numpy(), train[N].to_numpy(dtype=float)
     weights = n if name == "Binomial_N" else np.sqrt(n)
@@ -148,7 +145,6 @@ def fit_mean(name, year, data, features, precision=None):
         model = LGBMRegressor(**PARAMS, objective="cross_entropy", metric="None")
     with threadpool_limits(limits=2):
         model.fit(x, y, sample_weight=weights/np.mean(weights), categorical_feature=transform["categoricas"], **extra)
-    # Evitar serializar D y N de entrenamiento dentro del callable del modelo.
     if name == "BetaBinomial":
         model = Booster(model_str=model.booster_.model_to_string())
     return {**transform, "modelo": model, "nombre": name, "ajuste": [int(train[YEAR].min()), year-1],

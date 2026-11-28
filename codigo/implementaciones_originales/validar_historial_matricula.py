@@ -29,7 +29,6 @@ def main():
     data, history, original = prepared()
     data["repetidores_fraccion_actual"] = data["repetidor"] / data["total_alumnos"]
     inconsistent = data["repetidores_fraccion_actual"].gt(1)
-    # Una incoherencia se señala y queda ausente en la variable; no se elimina la fila.
     data.loc[inconsistent, "repetidores_fraccion_actual"] = float("nan")
     data["repetidores_inconsistentes"] = inconsistent.astype("int8")
     variants = []

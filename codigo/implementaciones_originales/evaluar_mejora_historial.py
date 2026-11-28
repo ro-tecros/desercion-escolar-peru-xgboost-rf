@@ -350,7 +350,6 @@ def evaluate(fitter=None, data_transform=None, comparators=None):
         pred["prediccion"] = np.clip(raw, 0, 1)
         predictions.append(pred)
     table = pd.DataFrame(rows)
-    # Reproducir los dos modelos de referencia, sin cambiar las reglas guardadas.
     expected31 = pd.read_csv(BASE / "evaluacion_2019.csv", sep=";")
     expected31 = expected31.loc[expected31["modelo"].eq("M2_CatBoost_depth6")].iloc[0]
     expected20 = pd.read_csv(BASE / "seleccion_variables/evaluacion_2019.csv", sep=";")

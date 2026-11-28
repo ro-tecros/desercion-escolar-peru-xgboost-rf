@@ -296,7 +296,6 @@ def choose_threshold(y,p):
     valid = np.isfinite(thresholds)&(thresholds>=0)&(thresholds<=1)
     score = .5*(tpr+1-fpr)
     positions = np.flatnonzero(valid & np.isclose(score,np.max(score[valid]),rtol=0,atol=1e-12))
-    # Elegir un punto entre scores evita que el redondeo CSV cambie un empate.
     choices=[]
     for i in positions:
         lower=thresholds[i+1] if i+1<len(thresholds) and np.isfinite(thresholds[i+1]) else 0.

@@ -39,7 +39,6 @@ with ThreadPoolExecutor(max_workers=3) as pool:
     for record in pool.map(fetch, ITEMS.items()):
         print(json.dumps(record, ensure_ascii=True), flush=True)
 
-# Normalizar enlaces públicos del catálogo; las sesiones anónimas no son parte de la procedencia.
 for path in OUT.glob('catalogo_publico_*.json'):
     record = json.loads(path.read_text(encoding='utf-8'))
     for link in record.get('enlaces', []):

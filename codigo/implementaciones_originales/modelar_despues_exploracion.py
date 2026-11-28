@@ -34,8 +34,6 @@ def dump_json(path, obj):
 
 def fit_design(train, features):
     numeric = [c for c in features if c not in ["d_niv_mod", "dsc_grado"]]
-    # Log del tamaño actual, con Y intacta. Las tasas y diferencias históricas
-    # conservan su escala original antes de estandarizar con entrenamiento.
     values = train[numeric].astype(float).copy()
     values[N] = np.log1p(values[N])
     assert not np.isinf(values.to_numpy()).any()
@@ -192,8 +190,6 @@ def main():
             checks.append({"modelo": name, "validacion": year, "predicciones_recargadas_max_diferencia": max_difference,
                            "cambiar_respuesta_validacion_no_cambia_prediccion": True, "filas_completas": len(p), "acotadas": True})
             print(f"  R2 {result['R2']:.5f}; RMSE {result['RMSE_pp']:.5f}; MAE {result['MAE_pp']:.5f}", flush=True)
-    # Comparadores ya ajustados: se reconstruyen métricas en las mismas claves,
-    # sin volver a entrenar boosting ni consultar sus resultados de 2019.
     for name, directory in [
         ("LGBM_historial_matricula_15hojas_repetidores", OLD / "validacion_historial_matricula_v1/modelos"),
         ("LGBM_fraccional_matricula_peso0.0", OLD / "validacion_fraccional_matricula_v1/modelos"),

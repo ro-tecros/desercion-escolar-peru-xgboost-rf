@@ -1,8 +1,8 @@
-﻿MEJORA DE CLASIFICACIÓN Y EXPLICACIÓN — Secundaria
+MEJORA DE CLASIFICACIÓN Y EXPLICACIÓN - Secundaria
 Fecha: 27/11/2026. Cierre UTC 2026-11-27T22:39:56.689727+00:00.
 
 RESULTADOS
-Se seleccionó Control_RF con AP media de validación 2021–2022. Se calibra y elige umbral exclusivamente con OOF 2022.
+Se seleccionó Control_RF con AP media de validación 2021-2022. Se calibra y elige umbral exclusivamente con OOF 2022.
                 version               modelo  ROC_AUC       AP  exactitud  exactitud_balanceada  precision  sensibilidad       F1  F1_macro   umbral
      Original_publicado RandomForest_natural 0.767454 0.636863   0.645083              0.681284   0.462643      0.779254 0.580590  0.636487 0.281579
    Control_nuevo_umbral           Control_RF 0.767454 0.636863   0.719239              0.695186   0.547527      0.630090 0.585914  0.686767 0.354492
@@ -109,8 +109,8 @@ LÍMITES E INTERPRETACIÓN
 2023 ya fue analizado en estudios previos: esta es una mejora retrospectiva y no prueba independiente nueva. Confirmación exige una cohorte compatible con etiqueta completa o evaluación prospectiva.
 Correlación, importancia predictiva y efecto causal son conceptos distintos. No afirmar que cambiar una variable reduzca deserción a partir de estas tablas.
 La matrícula puede elevar la probabilidad de al menos un caso por tamaño del grupo. No se interpreta como mayor riesgo de cada estudiante.
-El indicador es D>0 por servicio×grado×año. No se transforma la respuesta ni se borra casos para mejorar métricas.
-Se conservan las reglas de egreso/promoción de la fuente. Los desenlaces t−1 se cierran con retorno en t; su disponibilidad histórica antes de la alerta no está certificada.
+El indicador es D>0 por servicioxgradoxaño. No se transforma la respuesta ni se borra casos para mejorar métricas.
+Se conservan las reglas de egreso/promoción de la fuente. Los desenlaces t-1 se cierran con retorno en t; su disponibilidad histórica antes de la alerta no está certificada.
 No hay p-valores causales, diagnóstico individual ni equivalencia entre probabilidad del grupo y porcentaje D/N.
 
 ARCHIVOS

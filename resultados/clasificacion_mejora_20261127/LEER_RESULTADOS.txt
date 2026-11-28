@@ -1,7 +1,7 @@
-﻿CLASIFICACIÓN: MEJORA, VARIABLES Y CORRELACIONES
+CLASIFICACIÓN: MEJORA, VARIABLES Y CORRELACIONES
 Fecha: 27/11/2026
 
-La clase es 1 si el grupo servicio × grado × año registra al menos un desertor.
+La clase es 1 si el grupo servicio x grado x año registra al menos un desertor.
 No es una predicción del porcentaje D/N ni una clasificación de estudiantes.
 
 Se probaron 4 recetas nuevas y 12 mezclas por población, junto con el RF de control.
@@ -19,15 +19,15 @@ Precisión de alertas               46.26 %       54.75 %         +8.49
 Sensibilidad                       77.93 %       63.01 %        -14.92
 F1 positivo                        58.06 %       58.59 %         +0.53
 F1 macro                           63.65 %       68.68 %         +5.03
-Falsas alertas: 21,116 → 12,148; casos no detectados: 5,150 → 8,630.
+Falsas alertas: 21,116 -> 12,148; casos no detectados: 5,150 -> 8,630.
 La búsqueda no mejoró el ranking en 2023: AUC y AP no superan al original.
 El nuevo punto de decisión reduce falsas alertas y mejora precisión y F1 macro, con pérdida de sensibilidad.
 Es una mejora del balance de decisiones, manteniendo el mismo estimador y orden de riesgo.
 Mayor uso predictivo por bloques (caída de AP al permutar, puntos):
-  Historia de deserción del grupo: 9.171 ± 0.255 (SD).
-  Tamaño actual del grupo y servicio: 7.478 ± 0.119 (SD).
-  Historia de deserción del servicio: 0.799 ± 0.179 (SD).
-  Matrícula histórica y cambios: 0.492 ± 0.069 (SD).
+  Historia de deserción del grupo: 9.171 +/- 0.255 (SD).
+  Tamaño actual del grupo y servicio: 7.478 +/- 0.119 (SD).
+  Historia de deserción del servicio: 0.799 +/- 0.179 (SD).
+  Matrícula histórica y cambios: 0.492 +/- 0.069 (SD).
 Principales variables individuales (caída de AP, puntos):
   Matrícula del grupo: 0.952.
   Matrícula del grupo (log): 0.899.
@@ -48,15 +48,15 @@ Precisión de alertas               81.64 %       78.06 %         -3.57
 Sensibilidad                       76.23 %       82.25 %         +6.02
 F1 positivo                        78.84 %       80.10 %         +1.26
 F1 macro                           71.33 %       69.85 %         -1.48
-Falsas alertas: 575 → 775; casos no detectados: 797 → 595.
+Falsas alertas: 575 -> 775; casos no detectados: 797 -> 595.
 La búsqueda no mejoró el ranking en 2023: AUC y AP no superan al original.
 El aumento de sensibilidad y F1 positivo viene acompañado de más falsas alertas y menor F1 macro.
 Para un balance entre ambas clases conviene conservar la versión original de EBA por ahora.
 Mayor uso predictivo por bloques (caída de AP al permutar, puntos):
-  Historia de deserción del grupo: 5.677 ± 0.247 (SD).
-  Tamaño actual del grupo y servicio: 4.428 ± 0.190 (SD).
-  Historia de deserción del servicio: 0.930 ± 0.192 (SD).
-  Infraestructura previa: 0.219 ± 0.047 (SD).
+  Historia de deserción del grupo: 5.677 +/- 0.247 (SD).
+  Tamaño actual del grupo y servicio: 4.428 +/- 0.190 (SD).
+  Historia de deserción del servicio: 0.930 +/- 0.192 (SD).
+  Infraestructura previa: 0.219 +/- 0.047 (SD).
 Principales variables individuales (caída de AP, puntos):
   Matrícula del grupo: 0.824.
   Matrícula del servicio (log): 0.607.

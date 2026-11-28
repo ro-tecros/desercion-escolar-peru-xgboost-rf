@@ -104,7 +104,6 @@ def main():
         pilot = OUT / "validacion_historial_v1/evaluacion_congelada_2019_piloto_boosting/LGBM_historia_31hojas_ajuste_2015_2018.joblib"
         evaluation.evaluate(fitter=final_model, data_transform=add_repeaters,
             comparators={"LGBM_historia_31hojas": pilot})
-        # Añade las condiciones propias de este escenario al informe común.
         path = FINAL / "INFORME_MEJORA.txt"
         text = path.read_text(encoding="utf-8").split("CONDICIONES DEL CONTRASTE DE MATRÍCULA")[0].rstrip()
         text += ("\n\nCONDICIONES DEL CONTRASTE DE MATRÍCULA\n"

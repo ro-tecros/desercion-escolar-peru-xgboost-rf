@@ -72,7 +72,6 @@ def completar_exploracion(carpeta):
     fig.savefig(dest / '04_nacionales_vs_target.png', dpi=160)
     plt.close(fig)
 
-    # El pickle previo pertenece a otra base. Se conserva fuera de los archivos activos.
     previous_pickle = dest / 'df_preparado_2015_2023.pkl.gz'
     if previous_pickle.is_file():
         archive = dest / 'anteriores_preprocesamiento'

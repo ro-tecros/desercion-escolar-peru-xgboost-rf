@@ -1,4 +1,4 @@
-"""Extensión temporal de recetas congeladas, sin seleccionar con 2019–2023."""
+"""Extensión temporal de recetas congeladas, sin seleccionar con 2019-2023."""
 from __future__ import annotations
 
 import argparse
@@ -111,7 +111,6 @@ def evaluate(start_year, last_year):
             name = "C55_fijo300_P0_"+kind
             cases[name] = predframe(val, year, mean, q, name)
             atomic_model(FINAL / f"calibrador_{kind}_{year}.joblib", bundle)
-        # Candidato de tasa solo si pasó la regla registrada en desarrollo.
         name = chosen["media"]
         if name != "C55_anterior" and name != "C55_fijo300":
             path = FINAL / f"modelo_media_{name}_{year}.joblib"
@@ -123,8 +122,6 @@ def evaluate(start_year, last_year):
             with threadpool_limits(limits=2):
                 p = mean_predict(bundle, val)
             cases["Media_elegible_"+name] = predframe(val, year, p, probability_zero(p, val[N], precision["kappa"]), "Media_elegible_"+name)
-        # En 2019 se conserva también el contraste contra los modelos anteriores
-        # de 425/456 iteraciones, ajustados y verificados en la entrega previa.
         if year == 2019:
             previous = pd.read_csv(BASE / "contraste_retrospectivo_2019/predicciones_recomendado_2019.csv.gz", sep=";")
             assert np.array_equal(previous.fila_csv, val.index)
@@ -148,8 +145,6 @@ def evaluate(start_year, last_year):
                     "prob_cero_predicha": float(part.prob_cero.mean()), "ceros_observados": float(part[TARGET].eq(0).mean())})
             save_prediction(FINAL / f"predicciones_{name}_{year}.csv.gz", frame)
         print(f"Año {year}, {len(val)} filas: media C55_300 R2={annual[-len(cases)]['R2']:.6f}; kappa previa={precision['kappa']:.3f}", flush=True)
-        # Guardar cada año como checkpoint completo; no perder un contraste por
-        # un fallo posterior ni repetir entrenamiento por documentación.
         pd.DataFrame(annual).to_csv(FINAL / f"comparacion_{start_year}_{last_year}.csv", sep=";", index=False, encoding="utf-8-sig")
         pd.DataFrame(strata).to_csv(FINAL / f"matricula_{start_year}_{last_year}.csv", sep=";", index=False, encoding="utf-8-sig")
         pd.DataFrame(curves).to_csv(FINAL / f"calibracion_{start_year}_{last_year}.csv", sep=";", index=False, encoding="utf-8-sig")

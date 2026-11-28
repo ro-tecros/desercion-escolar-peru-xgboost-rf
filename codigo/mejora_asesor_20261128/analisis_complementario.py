@@ -1,6 +1,4 @@
-# [ASISTENCIA DE IA] Archivo escrito y ejecutado con Claude Code (Anthropic; modelo Claude Opus 5.5),
-# 28/11/2026, a partir de las instrucciones de los autores. Prompts utilizados: ver PROMPTS_IA.md en la raíz
-# del repositorio. Los autores son responsables de su revisión y validación.
+# Desarrollado con asistencia de IA (Claude Code, modelo Claude Opus 5.5). Prompts en PROMPTS_IA.md.
 """Análisis posteriores a la selección (no cambian el modelo elegido):
 1) IC bootstrap del seleccionado frente al control con calibración/umbral ajustados (versión 27/11);
 2) descomposición: el mismo promedio con variables base y sin edad del mismo año (sensibilidad);

@@ -36,7 +36,6 @@ def fit_basis(data):
     x = raw_dispersion_features(data)
     center = np.mean(x,axis=0)
     scale = np.maximum(np.std(x,axis=0), .05)
-    # Los indicadores se conservan en su escala 0/1.
     center[-2:], scale[-2:] = 0., 1.
     grades = sorted(data.dsc_grado.astype(str).unique().tolist())
     return {"centro":center,"escala":scale,"grados":grades,
@@ -127,7 +126,6 @@ class VariableBBObjective:
 
 
 def native_params():
-    # Equivalentes a PARAMS y a los valores por defecto del control sklearn.
     return {"boosting_type":"gbdt","num_leaves":15,"max_depth":-1,
         "learning_rate":.04,"min_data_in_leaf":100,"min_sum_hessian_in_leaf":.001,
         "lambda_l2":20.,"feature_fraction":.8,"seed":42,"num_threads":2,

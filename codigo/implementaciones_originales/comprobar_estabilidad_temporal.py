@@ -1,6 +1,6 @@
-"""Contraste fijo en 2020–2023; cada ajuste usa exclusivamente años anteriores.
+"""Contraste fijo en 2020-2023; cada ajuste usa exclusivamente años anteriores.
 
-Los parámetros e iteraciones se copian de desarrollo 2017–2018. No se elige
+Los parámetros e iteraciones se copian de desarrollo 2017-2018. No se elige
 otro modelo a partir de estos resultados. Los periodos no son una prueba externa.
 """
 from pathlib import Path
@@ -88,7 +88,6 @@ def history(panel, year, frozen):
         assert saved["codigo_historia_sha256"] == frozen["codigo_historia_sha256"]
         assert saved["verificacion"]["permutacion_target_ultimo_anio_sin_efecto"]
         return saved["datos"]
-    # Ni siquiera se entregan al constructor las filas posteriores al año evaluado.
     past = panel.loc[panel[YEAR] <= year].copy()
     built, features = build_history(past)
     check = verify_temporal_invariance(past, built, features)

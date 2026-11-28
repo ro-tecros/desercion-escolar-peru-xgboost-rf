@@ -135,7 +135,6 @@ def run(selected=None):
                 pred=mean_predict(bundle,val)
                 reload=mean_predict(joblib.load(stem.with_suffix('.joblib')),val)
             assert np.allclose(pred,reload,atol=0,rtol=0)
-            # Las respuestas del año evaluado no participan en la predicción.
             modified=val.copy(deep=False).assign(**{Y:-999.,D:-999.,'retiro':-999.})
             with threadpool_limits(limits=2):changed=mean_predict(bundle,modified)
             assert np.array_equal(pred,changed)

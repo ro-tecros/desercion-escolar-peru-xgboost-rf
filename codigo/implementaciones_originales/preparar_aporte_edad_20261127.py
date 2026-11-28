@@ -1,8 +1,8 @@
 """Armonizar edad escolar agregada, sin reetiquetar deserción ni usar 2024.
 
-Censo 2015–2021: edad × grado × sexo (Secundaria F0).
-Censo 2022–2023: turno × grado × sexo; NO se interpreta TIPDATO como edad.
-SIAGIE 2021–2023: edad × discapacidad × servicio; no contiene grado ni un
+Censo 2015-2021: edad x grado x sexo (Secundaria F0).
+Censo 2022-2023: turno x grado x sexo; NO se interpreta TIPDATO como edad.
+SIAGIE 2021-2023: edad x discapacidad x servicio; no contiene grado ni un
 identificador longitudinal individual. No permite verificar retornos personales.
 """
 from __future__ import annotations
@@ -68,8 +68,6 @@ def censo_year(year):
         block = d[KEY].copy()
         block['matricula_censo'] = n
         if source_is_age:
-            # Los intervalos 25–29, 30–34, etc. están completamente por encima
-            # de todos los umbrales empleados; no se imputan edades puntuales.
             block['n_rezago1'] = n * (ages >= 11+grade+1)
             block['n_rezago2'] = n * (ages >= 11+grade+2)
             for name,mask in [('n_12menos',ages<=12),('n_16mas',ages>=16),
@@ -120,8 +118,6 @@ def siagie_year(year):
     assert d.Retirado.le(d.TotalEstudiantes).all() and d.Fallecido.le(d.TotalEstudiantes).all()
     assert d.tot_atraso.le(d.TotalEstudiantes).all()
     age = pd.to_numeric(d.Edad,errors='coerce')
-    # Vacío o cero en secundaria: edad no utilizable. Se conserva su matrícula
-    # y se informa la cobertura, sin convertirla en alumno de edad cero.
     known = age.notna() & age.ge(1) & age.eq(np.floor(age))
     d['n_edad_conocida'] = d.TotalEstudiantes.where(known,0)
     for name,mask in [('12menos',age.le(12)),('16mas',age.ge(16)),('18mas',age.ge(18)),('20mas',age.ge(20))]:
@@ -159,7 +155,6 @@ def build_features(panel,services,grades):
     result['edad_disponible_lag1'] = result.edad_lag1_fraccion_edad_conocida.gt(0).astype('int8')
     past = grades[KEY+['grado_num',YEAR]+GRADE_COLS].rename(columns={YEAR:'anio_edad_grado_previa',**{c:'edad_grado_previa_'+c for c in GRADE_COLS}})
     assert not past.duplicated(KEY+['grado_num','anio_edad_grado_previa']).any()
-    # Última observación estrictamente previa: no llamar lag1 a t−2.
     result = pd.merge_asof(result.sort_values(YEAR),past.sort_values('anio_edad_grado_previa'),
         left_on=YEAR,right_on='anio_edad_grado_previa',by=KEY+['grado_num'],direction='backward',allow_exact_matches=False)
     result['edad_grado_brecha_anios'] = result[YEAR]-result.anio_edad_grado_previa
@@ -192,7 +187,6 @@ def prepare():
     assert not canonical.duplicated(KEY+[YEAR]).any()
     table('edades_servicio_canonicas_2015_2023.csv.gz',canonical)
     table('edad_grado_censo_2015_2021.csv.gz',prior_grades)
-    # Solapamiento observado, no calibración con etiquetas ni puente ajustado al test.
     overlap = censos[2021].merge(siagie[2021],on=KEY+[YEAR],how='outer',suffixes=('_censo','_siagie'),validate='one_to_one',indicator=True)
     stats = {'servicios_ambas_fuentes':int(overlap._merge.eq('both').sum()),
              'solo_censo':int(overlap._merge.eq('left_only').sum()),'solo_siagie':int(overlap._merge.eq('right_only').sum())}
@@ -217,7 +211,6 @@ def prepare():
         con_edad_lag1=('edad_disponible_lag1','sum'),con_edad_grado_previa=('edad_grado_previa_disponible','sum'),
         mediana_brecha_edad_grado=('edad_grado_brecha_anios','median'))
     table('cobertura_entradas_edad.csv',coverage)
-    # Invariancia con respecto al futuro, sin volver a crear respuestas.
     earlier = panel.loc[panel[YEAR]<2023]
     before,_ = build_features(earlier,canonical.loc[canonical[YEAR]<2023],prior_grades)
     assert np.allclose(features.loc[earlier.index,names],before[names],equal_nan=True,atol=0,rtol=0)

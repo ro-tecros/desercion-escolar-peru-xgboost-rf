@@ -1,4 +1,4 @@
-"""Combinación convexa: aprender2021, comprobar2022, reajustar pesos2021–2022 para2023.
+"""Combinación convexa: aprender2021, comprobar2022, reajustar pesos2021-2022 para2023.
 
 No entrena árboles nuevos ni cambia el target. Las etapas se conservan por
 separado y los pesos de2023 se fijan antes de leer sus predicciones.
@@ -162,7 +162,6 @@ def main():
             pending.append(2023)
             continue
         if year == 2023:
-            # Se fija este archivo antes de abrir los cuatro resultados de2023.
             chosen = freeze_weights(OUT / "pesos_fijados2021_2022_para2023.json", [2021, 2022], frames, names)
         else:
             chosen = weights21

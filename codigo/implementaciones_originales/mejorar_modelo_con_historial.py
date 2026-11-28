@@ -146,7 +146,6 @@ def feature_frame(data, features, categorical, rules, vocabulary=None):
         if vocabulary is None:
             x[c] = values.to_numpy(dtype=object)
         else:
-            # Las categorías nuevas del año futuro se tratan como ausentes.
             known = values.where(values.isin(vocabulary[c]), other=pd.NA)
             x[c] = pd.Categorical(known, categories=vocabulary[c])
     for c in set(features) - set(categorical):

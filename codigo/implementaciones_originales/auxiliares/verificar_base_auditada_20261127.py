@@ -47,7 +47,6 @@ def run():
             counts[key] = counts.get(key, 0) + 1
     assert i + 1 == summary['filas'] and zeros == summary['ceros']
     print(f'Lectura independiente: {i + 1} filas y todos los conteos/tasas conservados.', flush=True)
-    # Acumuladores independientes de las métricas, sobre predicciones previas.
     references = {}
     with (OUT / 'metricas_mismas_filas_2021_2023.csv').open(encoding='utf-8-sig', newline='') as f:
         for row in csv.DictReader(f, delimiter=';'):

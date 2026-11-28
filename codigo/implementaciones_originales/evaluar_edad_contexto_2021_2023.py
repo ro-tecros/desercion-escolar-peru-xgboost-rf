@@ -156,7 +156,6 @@ def evaluate():
         'R2_mayor':float(best.R2),'resultados_conjuntos':pooled.to_dict('records'),
         'evaluacion':'Retrospectiva; años ya explorados. SIAGIE edición2025; no certifica disponibilidad prospectiva.'}
     put('resumen_resultados_usuario.json',summary)
-    # Casos elegidos por propiedades de los datos; nunca por error de un modelo.
     sample=[]
     for year,(base,_) in list(yearly.items())[:3]:
         zeros=base.loc[base[D].eq(0)].copy()
@@ -218,7 +217,6 @@ BIBLIOGRAFÍA APLICADA
         'fuentes_nuevas':{str(p.relative_to(ROOT)):sha(p) for p in sorted(SOURCES.rglob('*')) if p.is_file() and p.suffix not in ['.part']}})
     put('estado_entrega.json',{'estado':'evaluacion_completa','modelos_nuevos':9,'predicciones_anuales':12,'sin_2024':True,
         'originales_intactos':True,'ceros_reetiquetados':0})
-    # El estado se incluye tras escribirlo; manifest no se incluye a sí mismo.
     manifest=json.loads((OUT/'manifest_sha256.json').read_text(encoding='utf-8'))
     manifest['archivos']['estado_entrega.json']=sha(OUT/'estado_entrega.json')
     put('manifest_sha256.json',manifest)

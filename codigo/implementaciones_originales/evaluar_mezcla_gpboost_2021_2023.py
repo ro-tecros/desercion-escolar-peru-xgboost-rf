@@ -168,7 +168,6 @@ def bootstrap(ref, predictions):
         samples = []
         with threadpool_limits(limits=2):
             for offset in range(0, 1000, 25):
-                # Exact bootstrap multinomial: G draws of complete services.
                 draws = rng.integers(count, size=(min(25,1000-offset), count))
                 weights = np.vstack([np.bincount(draw, minlength=count) for draw in draws])
                 samples.append(weights @ aggregate)

@@ -1,6 +1,6 @@
 """Contexto de matrícula del mismo servicio y año, sin respuestas contemporáneas.
 
-La unidad predicha sigue siendo servicio × grado × año. Se agregan conteos
+La unidad predicha sigue siendo servicio x grado x año. Se agregan conteos
 del conjunto de grados del servicio como contexto conocido en t, sin agregar sus etiquetas.
 MINEDU (2024), Alerta Escuela, tabla 12, motiva el uso de composición y tamaño
 del servicio; las fórmulas por grado de este módulo son una adaptación local.

@@ -1,4 +1,4 @@
-"""Selección temporal de entradas: ajuste 2015–2017, validación 2018, test 2019.
+"""Selección temporal de entradas: ajuste 2015-2017, validación 2018, test 2019.
 
 Conserva los resultados anteriores y escribe el experimento en una subcarpeta.
 La selección se congela antes de calcular las nuevas métricas de 2019.
@@ -259,7 +259,6 @@ def ejecutar_seleccion(carpeta_resultados):
     joblib.dump(models, output/'modelos_validacion_reducidos.joblib', compress=3)
     print(f'Selección congelada antes de evaluar 2019: {chosen}.', flush=True)
 
-    # A partir de este punto se incorpora el test para la comprobación posterior.
     test_loaded = datetime.now(ZoneInfo('America/Bogota')).isoformat()
     raw_test = cargar_periodo(source, dtypes, 2019, 2019)
     test = aplicar_reglas(raw_test, final_rules)

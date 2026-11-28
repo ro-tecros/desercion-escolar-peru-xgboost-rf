@@ -191,7 +191,6 @@ def bundle_prediction(bundle, data):
 
 
 def candidates():
-    # Cuadrícula pequeña fijada antes de observar resultados de estas alternativas.
     specs = []
     for depth, leaf in [(12, 100), (18, 20)]:
         specs.append({"nombre": f"RandomForest_d{depth}_hoja{leaf}", "familia": "RandomForest",
@@ -249,7 +248,6 @@ def train_regressor(spec, x_train, y_train, x_eval):
         messages.append(f"fit_status_={regressor.fit_status_}")
     eval_x = kernel.transform(x_eval).astype(np.float32) if kernel is not None else x_eval
     pred = regressor.predict(eval_x)
-    # Evitar una pasada kernel costosa sobre filas que no se usaron para ajustar el SVR exacto.
     train_pred = None
     if spec["familia"] != "SVR_RBF_muestra":
         fitted_train_x = fitted_x if kernel is not None else x_train
@@ -258,7 +256,6 @@ def train_regressor(spec, x_train, y_train, x_eval):
 
 
 def detector_features(data, categorical):
-    # Año y series nacionales se excluyen: el avance del calendario no es un error de datos.
     result = matrix(data, categorical + ["nlat_ie", "nlong_ie"], categorical)
     result["log_matricula"] = np.log1p(data["total_alumnos"].to_numpy(dtype=float))
     return result
@@ -273,7 +270,6 @@ def fit_detector(family, data, categorical):
         detector.fit(x)
         sample = len(data)
     else:
-        # Kernel exacto en muestra aleatoria sin usar el target; no se presenta como ajuste completo.
         idx = np.random.default_rng(SEED).choice(len(data), min(5000, len(data)), replace=False)
         detector = OneClassSVM(kernel="rbf", gamma="scale", nu=.01, cache_size=256)
         detector.fit(x[idx])
@@ -339,7 +335,6 @@ def validation(resume=False):
     raw = load_years(config, 2015, 2018)
     raw_train, raw_val = raw.loc[raw[YEAR] <= 2017], raw.loc[raw[YEAR] == 2018]
     rules = learn_imputation(raw_train, config["categoricas"])
-    # Acreditar equivalencia exacta con la imputación del experimento de control.
     old = config["imputacion_validacion"]["parametros"]
     assert all(rules[c] == old[c]["valor"] for c in rules)
     train, val = impute(raw_train, rules), impute(raw_val, rules)
@@ -385,7 +380,6 @@ def validation(resume=False):
         frozen_controls[name] = row
         log(f"{name}: RMSE={row['RMSE_pp']:.6f} pp; R2={row['R2']:.6f}")
     del existing, reduced, controls
-    # Estadísticas de extremos; las tasas no se usan para definir anomalías.
     extrema = []
     for stage, data in [("ajuste_2015_2017", train), ("validacion_2018", val)]:
         for threshold in [.2, 1.]:
@@ -474,7 +468,6 @@ def evaluate():
     prefit_seconds = 0.
     cache_path = OUT / "preajuste_RandomForest_d18_hoja20_2015_2018.joblib"
     if spec["nombre"] == "RandomForest_d18_hoja20" and cache_path.exists():
-        # Ajuste anticipado con años de desarrollo; no contiene ni consultó el test.
         fitted = joblib.load(cache_path)
         assert fitted["especificacion"] == spec and fitted["imputacion"] == rules
         assert fitted["fuente_sha256"] == config["sha256_entrada"] and fitted["ajuste"] == [2015, 2018]

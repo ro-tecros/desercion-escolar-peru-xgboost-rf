@@ -120,7 +120,6 @@ def main():
         offset, calibration_year = past_bias(forecasts, year)
         p, y = frame["prediccion"].to_numpy(), frame[TARGET].to_numpy()
         adjusted = np.clip(p-offset, 0, 1)
-        # Reemplazar respuestas actuales y futuras no debe alterar el parámetro.
         changed = {key: value.copy() if key >= year else value for key, value in forecasts.items()}
         for key, value in changed.items():
             if key >= year:

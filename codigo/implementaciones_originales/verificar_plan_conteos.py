@@ -47,12 +47,10 @@ def verify(partial=False):
         for metric, value in score_independent(frame).items():
             assert np.isclose(value, recorded.loc[name, metric], atol=1e-11, rtol=0), (name, metric)
         if "NLL_conteo" in frame and "ley_conteo" in frame and frame.ley_conteo.eq("beta_binomial").all():
-            # Verificación de la ley con la implementación independiente SciPy.
             for year, part in frame.groupby(YEAR):
                 precision = json.loads((OUT / f"precision_solo_pasado_para_{year}.json").read_text(encoding="utf-8"))["kappa"]
                 independent = -betabinom.logpmf(part.desertores, part[N], precision*part.prediccion, precision*(1-part.prediccion))
                 assert np.allclose(independent, part.NLL_conteo, atol=1e-10, rtol=0)
-    # La comparación probabilística conserva exactamente la media C55 anterior.
     for name, frame in cases.items():
         if name.startswith("C55_P0_") or name.startswith("C55_anterior_"):
             assert np.array_equal(frame.prediccion, cases["C55_anterior"].prediccion)
@@ -118,7 +116,6 @@ def verify(partial=False):
             if bundle is not None:
                 assert max(bundle["anios"]) < year
 
-    # La variante de compromiso tiene etiqueta explícita; no cambia selección.
     alternative_folder = OUT / "compromiso_beta_binomial_2019"
     alternative_summary = pd.read_csv(alternative_folder / "comparacion_compromiso_2019.csv", sep=";")
     for row in alternative_summary.itertuples(index=False):
@@ -148,7 +145,6 @@ def verify(partial=False):
     stored_nll = alternative_summary.set_index("modelo").loc["BetaBinomial_ley_conteo", "NLL_conteo"]
     assert np.isclose(np.mean(alt_nll), stored_nll, atol=1e-11, rtol=0)
 
-    # Diagnóstico descriptivo por grado; no participa en selección.
     from evaluar_aporte_ceros import metrics
     grade_rows = []
     for name, frame in cases.items():
@@ -158,7 +154,6 @@ def verify(partial=False):
             grade_rows.append({"modelo": name, YEAR: int(year), "grado": str(grade), **metrics(part)})
     pd.DataFrame(grade_rows).to_csv(OUT / "diagnostico_por_grado_y_anio.csv", sep=";", index=False, encoding="utf-8-sig")
 
-    # Diagnóstico descriptivo de dispersión; no cambia selección ni etiquetas.
     diagnostics = []
     for year in [2017, 2018]:
         frame = cases["C55_anterior_beta_binomial"].loc[lambda f: f[YEAR].eq(year)].copy()

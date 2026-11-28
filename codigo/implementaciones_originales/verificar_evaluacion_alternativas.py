@@ -39,7 +39,6 @@ def main():
         path = ROOT / ("df_combined_2015_2023.csv" if name == "datos" else "modelamiento S2.ipynb")
         with path.open("rb") as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest() == expected
-    # La geografía ya fue alineada y auditada con el CSV original en el experimento anterior.
     geography = pd.read_csv(BASE / "seleccion_variables/geografia_registros_2019.csv.gz", sep=";",
                             dtype={"cod_mod": "string", "anexo": "string"})
     assert len(geography) == 71792 and geography["fila_csv"].is_unique
@@ -57,7 +56,6 @@ def main():
     rng = np.random.default_rng(42)
     gains_pp, gains_pct = [], []
     for _ in range(1000):
-        # Repetir un servicio repite juntos todos sus grados.
         counts = rng.multinomial(len(grouped), np.full(len(grouped), 1 / len(grouped)))
         denominator = counts @ grouped["n"].to_numpy()
         rmse_control = 100 * np.sqrt((counts @ grouped["sq_control"].to_numpy()) / denominator)

@@ -1,4 +1,4 @@
-"""Prueba solicitada: mezcla75/25 y GPBoost, evaluación2021–2023sin2024.
+"""Prueba solicitada: mezcla75/25 y GPBoost, evaluación2021-2023sin2024.
 
 Entrenar exclusivamente con años anteriores a cada evaluación. La selección
 de pesos y parámetros está fijada antes de medir estas nuevas predicciones.
@@ -78,8 +78,6 @@ def freeze():
 def data_for_experiment():
     data, features = get_data(2023)
     assert data[YEAR].max() == 2023 and len(features) == 55
-    # El preprocesador heredado calcula medianas de coordenadas aunque no sean
-    # entradas del modelo. Se conservan para compatibilidad, fuera de las55 X.
     needed = list(dict.fromkeys(features+[YEAR, TARGET, N, "desertores", "retiro", "cod_mod", "anexo", "nlat_ie", "nlong_ie"]))
     data = data[needed].copy()
     assert data.d_niv_mod.eq("Secundaria").all()

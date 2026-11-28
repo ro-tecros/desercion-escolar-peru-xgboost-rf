@@ -1,10 +1,10 @@
-﻿CLASIFICACIÓN SEPARADA DE SECUNDARIA Y EBA AVANZADO
+CLASIFICACIÓN SEPARADA DE SECUNDARIA Y EBA AVANZADO
 
-Objetivo: detectar si cada grupo servicio×grado×año tendrá al menos un desertor. La probabilidad no es el porcentaje de alumnos desertores.
+Objetivo: detectar si cada grupo servicioxgradoxaño tendrá al menos un desertor. La probabilidad no es el porcentaje de alumnos desertores.
 
  poblacion               modelo     n   umbral  ROC_AUC       AP  exactitud  exactitud_balanceada  precision  sensibilidad       F1
 secundaria RandomForest_natural 74006 0.281579 0.767454 0.636863   0.645083              0.681284   0.462643      0.779254 0.580590
        eba RandomForest_natural  5138 0.620775 0.789978 0.877709   0.732970              0.720087   0.816353      0.762302 0.788402
 
-Configuración, calibración y umbral se fijaron con 2021–2022; evaluación 2023. Años ya inspeccionados: resultado retrospectivo.
+Configuración, calibración y umbral se fijaron con 2021-2022; evaluación 2023. Años ya inspeccionados: resultado retrospectivo.
 Informes completos y modelos en las carpetas secundaria y eba. Las fuentes y estudios de regresión anteriores se conservan.

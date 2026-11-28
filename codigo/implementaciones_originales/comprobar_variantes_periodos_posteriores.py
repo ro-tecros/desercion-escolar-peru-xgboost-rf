@@ -1,4 +1,4 @@
-"""Contrasta en2020–2023 las variantes elegidas solo con2017–2018.
+"""Contrasta en2020-2023 las variantes elegidas solo con2017-2018.
 
 Se evalúan ambas ganadoras de desarrollo, con independencia del resultado2019.
 Se reutiliza la historia ya verificada; no se cambian los16ajustes originales.

@@ -46,8 +46,6 @@ entrega.put(entrega.PACK/'05_documentacion/verificacion_metricas_recalculadas.js
      'max_diferencia':max_delta,'ejecutado_desde_carpeta_entrega':True})
 assert len(leer(entrega.PACK/'05_documentacion/diccionario_base_modelado.csv'))==83
 
-# Únicamente cachés creadas al importar el código nuevo de esta entrega.
-# No se elimina ningún árbol ni archivo de las carpetas originales.
 cache=(entrega.PACK/'03_codigo/flujo_principal/__pycache__').resolve()
 assert cache.is_relative_to(entrega.PACK.resolve())
 if cache.is_dir():

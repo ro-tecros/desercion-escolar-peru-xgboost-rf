@@ -1,8 +1,8 @@
 """Versión trazable de la base y auditoría de ceros, enlaces y cobertura.
 
-Usa los conteos administrativos 2015–2023, sin imputar desenlaces. Las señales
+Usa los conteos administrativos 2015-2023, sin imputar desenlaces. Las señales
 de revisión NO son errores confirmados ni filtros de entrenamiento. No vuelve
-a seleccionar modelos a partir de los errores de 2021–2023.
+a seleccionar modelos a partir de los errores de 2021-2023.
 """
 from __future__ import annotations
 
@@ -224,7 +224,6 @@ def audit():
     for col in COUNTS:
         joined[col] = joined[col].astype('int64')
 
-    # Revisar periodos, nunca tratar señales como errores demostrados.
     panel = joined.sort_values(ENTITY + [T], kind='stable').copy()
     group = panel.groupby(ENTITY, observed=True, sort=False)
     panel['anio_previo_observado'] = group[T].shift()
@@ -267,7 +266,6 @@ def audit():
         servicios_todos_cero=('todos_los_grados_en_cero', 'sum'),
         servicios_cambio_grados=('cambio_numero_grados', 'sum'))
     table('cobertura_servicios_por_anio.csv', summary)
-    # El codlocal del archivo es una instantánea: no presentarlo como trayectoria física.
     mapping = joined.groupby(SERVICE, observed=True).codlocal.nunique()
     put('limites_identificacion_y_ceros.json', {
         'servicios_mas_de_un_codlocal_en_archivo': int(mapping.gt(1).sum()),
@@ -284,7 +282,6 @@ def audit():
                           'alcance': 'Fecha de padrón, no fecha original de todos los atributos o desenlaces'})
     table('fechas_de_la_entrega.csv', pd.DataFrame(dates))
 
-    # Copia completa del CSV original más claves y componentes fuente; auditoría en archivo aparte.
     ids = ['_fila_csv', '_fila', '_fila_alumnos_csv', 'cod_mod', 'anexo', 'codlocal']
     export = joined[ids + original_columns + COUNTS].copy()
     for col in original_columns:
@@ -375,7 +372,6 @@ def verify_model():
     built, features = cargar_matriz_auditada()
     cached = joblib.load(HISTORY)['datos']
     check('Igual población que historial de referencia', np.array_equal(cached.index, built.index))
-    # Las entradas de contexto se contrastan además con su caché específico.
     context_ref = joblib.load(context_path)['datos']
     reference = cached.copy(deep=False)
     reference['repetidores_fraccion_actual'] = reference.repetidor / reference[N]

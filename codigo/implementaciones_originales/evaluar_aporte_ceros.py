@@ -111,8 +111,6 @@ def load_cases():
         bounded["modelo"] = name+"_soporteN"
         assert (bounded.prediccion.to_numpy() >= (1-bounded.prob_cero.to_numpy())/bounded[N].to_numpy()-1e-12).all()
         cases[name+"_soporteN"] = bounded
-    # Otra hipótesis fijada antes de compararla: conservar la mejor media directa
-    # con contexto y añadir una probabilidad de cero coherente con D entero.
     augmented = cases["CE55_contexto"].copy()
     mean = augmented.prediccion.to_numpy()
     raw_positive = 1-cases["DosEtapas_contexto55"].prob_cero.to_numpy()
@@ -222,8 +220,6 @@ def evaluate():
     pd.DataFrame(annual).to_csv(OUT / "comparacion_por_anio.csv", sep=";", index=False, encoding="utf-8-sig")
     pd.DataFrame(stratified).to_csv(OUT / "errores_y_ceros_por_matricula.csv", sep=";", index=False, encoding="utf-8-sig")
     pd.DataFrame(calibration).to_csv(OUT / "calibracion_prob_cero.csv", sep=";", index=False, encoding="utf-8-sig")
-    # Referencia probabilística independiente: frecuencia de ceros en los años
-    # de entrenamiento, no en la validación; sirve para valorar el clasificador.
     constant_rows = []
     for year in FOLDS:
         val = source.loc[source[YEAR].eq(year)]

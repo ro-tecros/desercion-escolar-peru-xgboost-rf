@@ -3,7 +3,7 @@ Proyecto: TESIS_ENTREGA_LIMPIA_20261127
 Poblaciones: Secundaria y Básica Alternativa-Avanzado (EBA).
 
 OBJETIVO
-Clasificar cada servicio educativo × grado × año:
+Clasificar cada servicio educativo x grado x año:
   0 = ningún desertor registrado; 1 = al menos un desertor registrado.
 La probabilidad estimada corresponde al grupo, no al porcentaje D/N.
 

@@ -1,33 +1,29 @@
-# Prompts de inteligencia artificial utilizados
+# Uso de inteligencia artificial
 
-Documento exigido por la plantilla del curso y por el art. 19 del Reglamento para el Uso Responsable de
-Herramientas Basadas en Inteligencia Artificial de la Universidad de Lima.
+Registro exigido por el art. 19 del Reglamento para el Uso Responsable de Herramientas Basadas en Inteligencia
+Artificial de la Universidad de Lima.
 
-## Etapa 2: alternativas sugeridas en la asesoría (28/11/2026)
+## Etapa 2: comparación de modelos alternativos (28/11/2026)
 
-- **Herramienta:** Claude Code (Anthropic), modelo Claude Opus 5.5.
-- **Archivos:** `codigo/mejora_asesor_20261128/experimento.py` y `codigo/mejora_asesor_20261128/analisis_complementario.py`
-  (marcados con `[ASISTENCIA DE IA]`).
-- **Uso:** diseño y ejecución del experimento comparativo con el mismo protocolo temporal de la clasificación vigente,
-  análisis complementarios (bootstrap, descomposición de variables e importancia por bloques) y redacción de los
-  apartados nuevos del artículo.
+Herramienta: Claude Code (Anthropic), modelo Claude Opus 5.5.
 
-Prompts de los autores, en el orden en que se dieron:
+Archivos: codigo/mejora_asesor_20261128/experimento.py y codigo/mejora_asesor_20261128/analisis_complementario.py.
 
-1. Recomendaciones de la asesoría transmitidas a la herramienta: «Outliers», «Variantes de Random Forest», «SVM»,
-   «Twin SVM (gemelos)», «Bosque de aislamiento», «One-class SVM».
-2. «¿Los resultados no son muy bajos?»
-3. «Sí, haz lo que sea necesario mientras sea válido que pueda mejorar los resultados.»
-4. «¿Crees que puedas ir modificando el documento para ser enviado? Resalta los últimos cambios que hagas.»
-   Elección del enfoque: mantener el estudio XGBoost y añadir la clasificación binaria con Random Forest como etapa nueva.
-5. «¿Puedes hacer todo eso, lo que falta?» (completar pendientes y publicar el código en este repositorio).
+Uso: diseño y ejecución del experimento comparativo, análisis complementarios y redacción de los apartados nuevos del
+artículo.
 
-Restricciones aplicadas a la herramienta: no usar información del desenlace del año como predictor, fijar la selección,
-la calibración y el umbral con 2021–2022 antes de calcular 2023, no eliminar casos ni modificar etiquetas para mejorar
-métricas y conservar sin cambios los resultados anteriores.
+Prompts:
 
-## Etapa 1 y código anterior
+1. Recomendaciones de la asesoría: outliers, variantes de Random Forest, SVM, Twin SVM, Isolation Forest y One-Class SVM.
+2. "¿Los resultados no son muy bajos?"
+3. "Sí, haz lo que sea necesario mientras sea válido que pueda mejorar los resultados."
+4. "¿Crees que puedas ir modificando el documento para ser enviado? Resalta los últimos cambios que hagas."
+5. "¿Puedes hacer todo eso, lo que falta?"
 
-PENDIENTE DE LOS AUTORES: indicar la herramienta, la versión y los prompts utilizados en los cuadernos y programas
-anteriores (`codigo/notebooks_originales/`, `codigo/implementaciones_originales/`, `codigo/clasificacion_secundaria_eba/`,
-`codigo/mejora_clasificacion_20261127/`).
+Condiciones fijadas: no usar información del desenlace del año como predictor; fijar la selección, la calibración y el
+umbral con 2021 y 2022 antes de evaluar 2023; no eliminar casos ni modificar etiquetas; no modificar resultados
+anteriores.
+
+## Etapa 1 y versiones anteriores
+
+Pendiente de completar por los autores.

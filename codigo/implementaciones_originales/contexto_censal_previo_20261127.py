@@ -57,7 +57,6 @@ def read_context(year):
     code=first.CODGEO.where(first.CODGEO.str.fullmatch(r'\d{6}',na=False) & first.CODGEO.ne('000000'))
     first[CATS[0]]=code.str[:2];first[CATS[1]]=code.str[:4];first[CATS[2]]=code
     first[CATS[3]]=first.GES_DEP
-    # AREA_SIG, AREA_MED y AREA_CENSO no se equiparan sin acreditar su definición.
     first[CATS[4]]=area+':'+first[area]
     first['anio_contexto_censal']=year
     audit={'anio':year,'fecha_interna_miembro_zip':stamp,'servicios':len(first),'campo_area':area,

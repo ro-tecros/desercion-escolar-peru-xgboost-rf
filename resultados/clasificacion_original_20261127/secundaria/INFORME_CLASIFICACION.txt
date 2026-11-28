@@ -1,8 +1,8 @@
-﻿CLASIFICACIÓN BINARIA — Secundaria
+CLASIFICACIÓN BINARIA - Secundaria
 Fecha: 27 de noviembre de 2026. Ejecución UTC: 2026-11-27T21:52:04.108339+00:00
 
 RESULTADO DEL MODELO ELEGIDO ANTES DE 2023
-Modelo: RandomForest_natural. Umbral fijado con OOF 2021–2022: 0.281579.
+Modelo: RandomForest_natural. Umbral fijado con OOF 2021-2022: 0.281579.
 En 74,006 grupos de 2023, positivos 23,330 (31.52%).
 ROC-AUC 0.767454; AP 0.636863; balanced accuracy 0.681284.
 Precisión positiva 46.26%; sensibilidad 77.93%; especificidad 58.33%; F1 0.580590.
@@ -11,7 +11,7 @@ TN=29560, FP=21116, FN=5150, TP=18180.
 
 QUÉ PREDICE
 Clase 1: D>0, al menos una deserción en el grupo. Clase 0: D=0 en el archivo agregado.
-Unidad: servicio educativo × grado × año. No identifica qué estudiante desertará.
+Unidad: servicio educativo x grado x año. No identifica qué estudiante desertará.
 La probabilidad es P(al menos una deserción en el grupo). No es el porcentaje de alumnos desertores, no reemplaza D/N y no se multiplica por matrícula para obtener un conteo esperado.
 Se reconstruyó D a partir de desercion_solo1/2 y retiro_y_desercion1/2; la clase coincide con hubo_desercion original.
 Se conservaron todos los registros válidos, ceros y extremos. 2024 se excluye por etiqueta incompleta.
@@ -22,7 +22,7 @@ Se comparan siete recetas nuevas: logística, bosque aleatorio y LightGBM con pe
 Seis referencias: mayoría, prevalencia, grado previo, última clase del grupo, frecuencia histórica suavizada y frecuencia por grado/tamaño.
 Se elige la mayor media de AP de los dos años; desempate por AUC mayor, Brier menor y nombre. La AP es average precision no interpolada, no área trapezoidal PR.
 Se fija una configuración por familia y un modelo principal antes de 2023. El orden observado en 2023 no cambia esa selección.
-Calibración sigmoide monótona y umbral se ajustan con predicciones OOF de 2021–2022, nunca con predicciones de entrenamiento ni con 2023.
+Calibración sigmoide monótona y umbral se ajustan con predicciones OOF de 2021-2022, nunca con predicciones de entrenamiento ni con 2023.
 Umbral: máximo balanced accuracy en desarrollo; no se presupone que 0,5 sea la mejor decisión. Se informa también 0,5.
 Evaluación: reentrenar con todos los años disponibles hasta 2022 y predecir 2023, sin eval_set ni early stopping.
 
@@ -91,7 +91,7 @@ LÍMITES
 Los años ya se habían inspeccionado: es una evaluación retrospectiva, no un holdout externo nuevo.
 El desenlace t exige observar retorno en t+1. La disponibilidad de etiquetas históricas antes del momento de alerta no está certificada.
 Los ceros agregados no permiten comprobar seguimiento individual completo. No se reetiquetan por el modelo.
-El diccionario contiene una salvedad para promoción guiada del último grado en 2020–2022 (Secundaria o equivalente de EBA). Se conserva esa definición de fuente; no se armonizan etiquetas sin evidencia administrativa adicional.
+El diccionario contiene una salvedad para promoción guiada del último grado en 2020-2022 (Secundaria o equivalente de EBA). Se conserva esa definición de fuente; no se armonizan etiquetas sin evidencia administrativa adicional.
 El indicador cualquier desertor depende del tamaño del grupo, por eso N se conserva. No es el riesgo individual de un alumno.
 EBA aporta solo cuatro años, y en su primer corte el entrenamiento de 2020 carece de historia previa observada.
 
