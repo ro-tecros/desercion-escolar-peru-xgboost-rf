@@ -1,0 +1,30 @@
+{
+  "correcto": true,
+  "poblaciones": {
+    "secundaria": {
+      "filas_fuente": 639704,
+      "filas_evaluacion": 74006,
+      "recetas_incluyendo_referencias": 13,
+      "modelos_y_referencias_evaluados": 9,
+      "max_error_metricas_independientes": 0.0,
+      "max_error_recarga": 0.0,
+      "etiquetas_reconstruidas_desde_componentes": true,
+      "prediccion_sin_etiquetas_actuales": true,
+      "umbral_optimo_solo_en_desarrollo_verificado": true,
+      "seleccion_y_calibracion_previa_verificadas": true
+    },
+    "eba": {
+      "filas_fuente": 20450,
+      "filas_evaluacion": 5138,
+      "recetas_incluyendo_referencias": 13,
+      "modelos_y_referencias_evaluados": 9,
+      "max_error_metricas_independientes": 0.0,
+      "max_error_recarga": 0.0,
+      "etiquetas_reconstruidas_desde_componentes": true,
+      "prediccion_sin_etiquetas_actuales": true,
+      "umbral_optimo_solo_en_desarrollo_verificado": true,
+      "seleccion_y_calibracion_previa_verificadas": true
+    }
+  },
+  "originales_intactos": true
+}

@@ -1,0 +1,78 @@
+MEJORA Y EXPLICACIÓN DE CLASIFICADORES AGREGADOS
+Proyecto: TESIS_ENTREGA_LIMPIA_20261127
+Poblaciones: Secundaria y Básica Alternativa-Avanzado (EBA).
+
+OBJETIVO
+Clasificar cada servicio educativo × grado × año:
+  0 = ningún desertor registrado; 1 = al menos un desertor registrado.
+La probabilidad estimada corresponde al grupo, no al porcentaje D/N.
+
+Los estudios originales se conservan en:
+  04_resultados/clasificacion_secundaria_eba_20261127
+La nueva búsqueda, explicación y comparación se guardan en:
+  04_resultados/mejora_clasificacion_correlaciones_20261127
+
+ORDEN DE EJECUCIÓN (desde la raíz del proyecto)
+1. python -B 03_codigo/mejora_clasificacion_20261127/correlaciones.py
+2. python -B 03_codigo/mejora_clasificacion_20261127/mejorar.py --etapa todo
+3. python -B 03_codigo/mejora_clasificacion_20261127/entregar.py
+El último paso incluye verificar_mejora.py, crea el resumen conjunto,
+ajusta márgenes de las figuras y actualiza el manifiesto de integridad.
+
+Se necesitan numpy, pandas, scipy, scikit-learn, lightgbm, joblib,
+matplotlib y threadpoolctl. Se reutilizan funciones numéricas y matrices
+congeladas del estudio original; sus archivos no se modifican.
+
+El entorno usado en esta máquina es:
+C:/Users/USUARIO/Downloads/cod tesis/tmp/venv_mejora_modelo/Scripts/python.exe
+Sustituir python por esa ruta entre comillas, precedida de & en PowerShell.
+
+DISEÑO
+Validación temporal 2021 y 2022: cada modelo se entrena solo con años previos.
+Cuatro nuevas recetas por población: RF compacto, RF reciente/suave,
+LightGBM reciente y LightGBM compacto con decaimiento temporal.
+Se evalúan también mezclas con el RF de referencia (pesos 25/50/75 %).
+Se escoge la mayor AP media anual de desarrollo, incluyendo el control.
+La calibración y el umbral se fijan solo con predicciones temporales de 2022.
+El umbral maximiza F1 macro con sensibilidad de desarrollo al menos 50 %.
+2023 ya fue examinado anteriormente: la comparación es retrospectiva.
+No se cambia la selección al ver los resultados de 2023.
+
+INTERPRETACIÓN
+Una receta seleccionada en desarrollo puede no mejorar 2023. El nombre
+modelo_mejorado.joblib identifica el experimento de mejora; no garantiza
+superioridad. Consultar comparacion_2023.csv y el informe antes de adoptarlo.
+
+Las correlaciones principales usan 2022. Los CSV también contienen cada
+año anterior y el conjunto hasta 2022. Se excluyen D, la tasa actual y la
+clase actual de la lista de predictores. Los faltantes se excluyen por pares.
+Pearson con la clase binaria equivale a punto-biserial. Spearman describe
+asociación monótona. Las categorías tienen V de Cramér y tasas por nivel,
+sin asignar números arbitrarios a categorías de infraestructura.
+
+La importancia es la caída de AP al permutar una variable o un bloque en
+el modelo final ya fijado. Se usan 3/5 permutaciones respectivamente.
+La muestra de hasta 12.000 grupos solo se usa para explicación; las métricas
+principales usan todos los registros de 2023. La SD de las permutaciones no
+es un intervalo de confianza. Las variables correlacionadas se sustituyen
+entre sí; revisar también la importancia conjunta por bloques.
+Ni correlación ni importancia predictiva demuestran efectos causales.
+
+APLICAR EL MODELO NUEVO
+python -B 03_codigo/mejora_clasificacion_20261127/predecir_mejora.py --poblacion eba --entrada variables_preparadas.csv --salida predicciones.csv
+La entrada debe incluir las variables preparadas del contrato original;
+el script comprueba las necesarias para el modelo simple o la mezcla.
+No necesita etiquetas ni conteos de deserción del año a predecir.
+No construye historia a partir de una fuente cruda: prepararla respetando
+las fechas y categorías del contrato y sin usar información futura.
+
+ARCHIVOS CLAVE DE RESULTADOS
+LEER_RESULTADOS.txt: lectura conjunta y balance de mejoras/pérdidas.
+figuras/01_correlaciones_objetivo_2022.png: comparación de correlaciones.
+<poblacion>/matriz_correlacion_2022.png: matriz completa representativa.
+<poblacion>/figuras/02_importancia_variables.png: importancia individual y por bloques.
+<poblacion>/comparacion_2023.csv: referencia, cambio de umbral y candidato.
+<poblacion>/seleccion_antes_evaluar_2023.json: decisión congelada en desarrollo.
+<poblacion>/INFORME_MEJORA_Y_VARIABLES.txt: métodos, tablas y limitaciones.
+verificacion_independiente.json: comprobaciones contra los conteos fuente.
+manifest_sha256.json: integridad de los resultados.

@@ -1,0 +1,28 @@
+CLASIFICACIÓN NUEVA DE SECUNDARIA Y EBA AVANZADO
+
+Objetivo: predecir si un grupo servicio educativo × grado × año registra
+al menos un desertor. Clase 1: D>0; clase 0: D=0.
+La probabilidad no es el porcentaje de alumnos que desertará ni identifica
+a un estudiante individual. No multiplicar esa probabilidad por matrícula.
+
+Desde la raíz del proyecto, con las dependencias del flujo principal:
+python -B 03_codigo/clasificacion_secundaria_eba/estudio_clasificacion.py --etapa todo
+python -B 03_codigo/clasificacion_secundaria_eba/verificar_clasificacion.py
+
+Etapas: preparar, desarrollo, evaluar, informar, cerrar, todo.
+Poblaciones: --poblacion secundaria, eba o ambas (por defecto).
+Se conservan los protocolos, selecciones y modelos ya ajustados al reanudar.
+
+Resultados: 04_resultados/clasificacion_secundaria_eba_20261127.
+Abrir LEER_RESULTADOS.txt. Cada población tiene su informe, modelo principal,
+predicciones de 2023, métricas, curvas y matrices de confusión.
+
+Inferencia sobre un CSV de variables ya construidas según el contrato:
+python -B 03_codigo/clasificacion_secundaria_eba/predecir_clasificacion.py --poblacion eba --entrada variables_nuevas.csv --salida predicciones_nuevas.csv
+El CSV usa punto y coma y UTF-8. No necesita D, tasa ni etiqueta actuales.
+La construcción de variables e historia debe respetar las fechas de corte.
+
+Fuentes y estudios anteriores se preservan. La nueva carpeta tiene su
+propio manifiesto y no cambia el manifiesto de la entrega original.
+El estudio es retrospectivo; las etiquetas históricas requieren retorno
+en t+1 y su fecha de publicación no está acreditada para alerta temprana.

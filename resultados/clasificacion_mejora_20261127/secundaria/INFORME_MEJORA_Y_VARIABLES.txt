@@ -1,0 +1,125 @@
+﻿MEJORA DE CLASIFICACIÓN Y EXPLICACIÓN — Secundaria
+Fecha: 27/11/2026. Cierre UTC 2026-11-27T22:39:56.689727+00:00.
+
+RESULTADOS
+Se seleccionó Control_RF con AP media de validación 2021–2022. Se calibra y elige umbral exclusivamente con OOF 2022.
+                version               modelo  ROC_AUC       AP  exactitud  exactitud_balanceada  precision  sensibilidad       F1  F1_macro   umbral
+     Original_publicado RandomForest_natural 0.767454 0.636863   0.645083              0.681284   0.462643      0.779254 0.580590  0.636487 0.281579
+   Control_nuevo_umbral           Control_RF 0.767454 0.636863   0.719239              0.695186   0.547527      0.630090 0.585914  0.686767 0.354492
+    Seleccionado_mejora           Control_RF 0.767454 0.636863   0.719239              0.695186   0.547527      0.630090 0.585914  0.686767 0.354492
+Seleccionado_umbral_0.5           Control_RF 0.767454 0.636863   0.756925              0.663791   0.692524      0.411745 0.516438  0.677049 0.500000
+Original_publicado conserva íntegramente el modelo y umbral de la versión inicial.
+Control_nuevo_umbral usa exactamente el mismo ranking RF con calibración y umbral nuevos: separa mejora del punto de decisión de mejora del estimador.
+Seleccionado_mejora sigue la receta fijada en desarrollo; su posición en 2023 no modifica la elección.
+El F1 macro considera ambas clases; no equivale al F1 positivo. Sensibilidad mínima 0,50 se exige en desarrollo, no se garantiza sobre años futuros.
+
+SELECCIÓN EN DESARROLLO
+                                   modelo  AP_media  AUC_media  Brier_medio
+                               Control_RF  0.549735   0.741338     0.176017
+Mezcla_GBM_compacto_decaimiento_control75  0.549288   0.742725     0.175837
+             Mezcla_RF_compacto_control75  0.548634   0.741691     0.175476
+             Mezcla_RF_reciente_control75  0.548329   0.741767     0.175926
+Mezcla_GBM_compacto_decaimiento_control50  0.546578   0.742624     0.176168
+            Mezcla_GBM_reciente_control75  0.546258   0.741552     0.176849
+             Mezcla_RF_compacto_control50  0.545783   0.741033     0.175188
+             Mezcla_RF_reciente_control50  0.544823   0.741080     0.176082
+Mezcla_GBM_compacto_decaimiento_control25  0.542099   0.741022     0.177010
+             Mezcla_RF_compacto_control25  0.541902   0.739553     0.175152
+            Mezcla_GBM_reciente_control50  0.541188   0.740320     0.178245
+             Mezcla_RF_reciente_control25  0.539674   0.739326     0.176486
+                              RF_compacto  0.537370   0.737368     0.175370
+                 GBM_compacto_decaimiento  0.536104   0.737782     0.178361
+            Mezcla_GBM_reciente_control25  0.534769   0.737303     0.180204
+                              RF_reciente  0.533349   0.736525     0.177137
+                             GBM_reciente  0.526627   0.731722     0.182727
+
+CORRELACIÓN CON LA CLASE (2022, SIN PREDICTORES DEL DESENLACE ACTUAL)
+Primeras 15 asociaciones numéricas por |Spearman|. Pearson es punto-biserial con la clase 0/1.
+                                etiqueta  n_pares  Pearson  Spearman  faltantes_pct
+                     Matrícula del grupo    73131   0.2798    0.3199         0.0000
+               Matrícula del grupo (log)    73131   0.3274    0.3199         0.0000
+       Frecuencia histórica de deserción    72140   0.3302    0.3170         1.3551
+     Matrícula previa del grado anterior    57521   0.2800    0.3153        21.3453
+        Desertores históricos acumulados    73131   0.2874    0.3147         0.0000
+          Frecuencia histórica suavizada    73131   0.3311    0.3142         0.0000
+           Años históricos con deserción    73131   0.3297    0.3134         0.0000
+            Matrícula del servicio (log)    73131   0.3155    0.3092         0.0000
+           Matrícula previa del servicio    72459   0.2722    0.2980         0.9189
+      Eventos en últimas 3 observaciones    72140   0.3079    0.2970         1.3551
+                Matrícula del año previo    71546   0.2661    0.2889         2.1673
+Grados con deserción del servicio previo    72459   0.2931    0.2782         0.9189
+           Matrícula histórica acumulada    73131   0.2529    0.2692         0.0000
+              Deserción en el año previo    71546   0.2489    0.2489         2.1673
+      Deserción en la última observación    72140   0.2486    0.2486         1.3551
+Las tablas completas incluyen los años previos y cada año por separado; la figura resumida usa 2022 para no confundir tendencia anual con asociación dentro del año.
+Las categorías se presentan con V de Cramér y tasas por nivel; no se asigna un orden numérico arbitrario a infraestructura o gestión.
+Los faltantes se excluyen por pares para correlación. No son ceros. No se publican p-valores i.i.d. porque se repiten servicios y años.
+
+IMPORTANCIA DEL MODELO FINAL POR PERMUTACIÓN
+                  variable                                 etiqueta  caida_AP    SD_AP  caida_AUC  repeticiones     n
+             total_alumnos                      Matrícula del grupo  0.009520 0.000242   0.006903             3 12000
+             log_matricula                Matrícula del grupo (log)  0.008987 0.002629   0.007440             3 12000
+         ctx_log_matricula             Matrícula del servicio (log)  0.007634 0.001288   0.004110             3 12000
+           hist_frecuencia        Frecuencia histórica de deserción  0.003907 0.000413   0.001334             3 12000
+      hist_servicio_N_lag1            Matrícula previa del servicio  0.003406 0.000716   0.001387             3 12000
+hist_frecuencia_suavizada5           Frecuencia histórica suavizada  0.003388 0.000080   0.002122             3 12000
+               hist_lag1_N                 Matrícula del año previo  0.002756 0.001253   0.001526             3 12000
+            hist_cohorte_N      Matrícula previa del grado anterior  0.002722 0.000359   0.002062             3 12000
+   hist_servicio_tasa_lag1                 Tasa previa del servicio  0.001398 0.000423   0.000377             3 12000
+hist_servicio_eventos_lag1 Grados con deserción del servicio previo  0.001048 0.000813   0.000604             3 12000
+         hist_cohorte_tasa           Tasa previa del grado anterior  0.000895 0.000695   0.000168             3 12000
+       hist_tasa_ponderada                 Tasa histórica ponderada  0.000890 0.000576   0.001251             3 12000
+        hist_cohorte_clase      Deserción previa del grado anterior  0.000852 0.000115   0.000350             3 12000
+               hist_acum_D         Desertores históricos acumulados  0.000849 0.000248   0.000705             3 12000
+     hist_tasa_suavizada50                 Tasa histórica suavizada  0.000797 0.000436   0.000786             3 12000
+AP baja al alterar una variable: el modelo depende predictivamente de ella. No es un coeficiente causal ni porcentaje de deserción atribuible a esa variable.
+Variables correlacionadas pueden sustituirse y aparentar importancia individual baja.
+
+IMPORTANCIA CONJUNTA DE BLOQUES
+                            bloque  caida_AP    SD_AP  caida_AUC     n  repeticiones
+   Historia de deserción del grupo  0.091712 0.002552   0.047326 12000             5
+Tamaño actual del grupo y servicio  0.074784 0.001194   0.055296 12000             5
+Historia de deserción del servicio  0.007992 0.001785   0.004850 12000             5
+     Matrícula histórica y cambios  0.004916 0.000691   0.002402 12000             5
+                    Grado anterior  0.004578 0.001167   0.002608 12000             5
+      Repetición actual y anterior  0.002162 0.000514   0.002252 12000             5
+            Infraestructura previa  0.002101 0.000333   0.001725 12000             5
+     Grado y referencias del grado  0.000408 0.000520   0.000699 12000             5
+                Retiros históricos  0.000112 0.000146   0.000070 12000             5
+              Composición por sexo -0.000044 0.000220  -0.000126 12000             5
+Cobertura y antigüedad de historia -0.000125 0.000185   0.000091 12000             5
+En cada bloque se aplica la misma permutación a sus columnas. Se conservan relaciones internas del bloque, aunque se rompen relaciones con otros bloques: interpretación diagnóstica, no intervención realista.
+La desviación estándar es variabilidad entre permutaciones; no un intervalo de confianza de la importancia.
+La muestra de hasta 12.000 filas solo acelera explicación. Todas las métricas principales de 2023 usan todas las filas originales.
+La explicación se calcula después de fijar el modelo; no retroalimenta los ajustes ni la selección de variables.
+
+INCERTIDUMBRE DE LA COMPARACIÓN VS ORIGINAL
+             metrica  diferencia  IC95_inferior  IC95_superior  servicios  replicas
+                  AP    0.000000       0.000000       0.000000      15207      1000
+             ROC_AUC    0.000000       0.000000       0.000000      15207      1000
+           exactitud    0.074156       0.070786       0.077384      15207      1000
+exactitud_balanceada    0.013902       0.010928       0.016894      15207      1000
+           precision    0.084884       0.081239       0.088568      15207      1000
+        sensibilidad   -0.149164      -0.154659      -0.143987      15207      1000
+                  F1    0.005325       0.001183       0.009145      15207      1000
+            F1_macro    0.050280       0.047033       0.053353      15207      1000
+1.000 réplicas pareadas por servicio, manteniendo sus grados juntos. Condicional a estos ajustes: no selección, reentrenamiento, shocks anuales ni corrección por comparaciones múltiples.
+
+LÍMITES E INTERPRETACIÓN
+2023 ya fue analizado en estudios previos: esta es una mejora retrospectiva y no prueba independiente nueva. Confirmación exige una cohorte compatible con etiqueta completa o evaluación prospectiva.
+Correlación, importancia predictiva y efecto causal son conceptos distintos. No afirmar que cambiar una variable reduzca deserción a partir de estas tablas.
+La matrícula puede elevar la probabilidad de al menos un caso por tamaño del grupo. No se interpreta como mayor riesgo de cada estudiante.
+El indicador es D>0 por servicio×grado×año. No se transforma la respuesta ni se borra casos para mejorar métricas.
+Se conservan las reglas de egreso/promoción de la fuente. Los desenlaces t−1 se cierran con retorno en t; su disponibilidad histórica antes de la alerta no está certificada.
+No hay p-valores causales, diagnóstico individual ni equivalencia entre probabilidad del grupo y porcentaje D/N.
+
+ARCHIVOS
+modelo_mejorado.joblib y predicciones_mejoradas_2023.csv.gz: receta seleccionada y predicción.
+comparacion_2023.csv: original, control con nuevo umbral y receta nueva, incluido umbral 0,5.
+correlaciones_2022.csv, correlaciones_por_anio.csv y matriz_correlacion_2022.png.
+importancia_permutacion_variables.csv e importancia_permutacion_bloques.csv: tablas de explicación.
+
+FUENTES
+scikit-learn, permutation importance: https://scikit-learn.org/stable/modules/permutation_importance.html
+scikit-learn, validación temporal: https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-of-time-series-data
+SciPy, Spearman: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html

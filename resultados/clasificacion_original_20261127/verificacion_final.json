@@ -1,0 +1,11 @@
+{
+  "correcto": true,
+  "terminado_utc": "2026-11-27T21:52:10.837951+00:00",
+  "originales_protegidos": 24,
+  "originales_modificados": [],
+  "modelos_principales": 2,
+  "modelos_finales_comparados": 6,
+  "etiquetas_reconstruidas": true,
+  "recarga_y_ausencia_de_etiqueta_actual_verificadas": true,
+  "seleccion_calibracion_umbrales_solo_con_desarrollo": true
+}

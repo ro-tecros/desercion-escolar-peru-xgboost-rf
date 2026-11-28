@@ -1,0 +1,112 @@
+﻿CLASIFICACIÓN BINARIA — Secundaria
+Fecha: 27 de noviembre de 2026. Ejecución UTC: 2026-11-27T21:52:04.108339+00:00
+
+RESULTADO DEL MODELO ELEGIDO ANTES DE 2023
+Modelo: RandomForest_natural. Umbral fijado con OOF 2021–2022: 0.281579.
+En 74,006 grupos de 2023, positivos 23,330 (31.52%).
+ROC-AUC 0.767454; AP 0.636863; balanced accuracy 0.681284.
+Precisión positiva 46.26%; sensibilidad 77.93%; especificidad 58.33%; F1 0.580590.
+Exactitud 64.51%; Brier 0.171181.
+TN=29560, FP=21116, FN=5150, TP=18180.
+
+QUÉ PREDICE
+Clase 1: D>0, al menos una deserción en el grupo. Clase 0: D=0 en el archivo agregado.
+Unidad: servicio educativo × grado × año. No identifica qué estudiante desertará.
+La probabilidad es P(al menos una deserción en el grupo). No es el porcentaje de alumnos desertores, no reemplaza D/N y no se multiplica por matrícula para obtener un conteo esperado.
+Se reconstruyó D a partir de desercion_solo1/2 y retiro_y_desercion1/2; la clase coincide con hubo_desercion original.
+Se conservaron todos los registros válidos, ceros y extremos. 2024 se excluye por etiqueta incompleta.
+
+DISEÑO
+Desarrollo cronológico: ajustar todos los años disponibles anteriores a 2021 y predecir 2021; repetir para 2022.
+Se comparan siete recetas nuevas: logística, bosque aleatorio y LightGBM con pesos naturales/balanceados, más ablación LightGBM solo matrícula.
+Seis referencias: mayoría, prevalencia, grado previo, última clase del grupo, frecuencia histórica suavizada y frecuencia por grado/tamaño.
+Se elige la mayor media de AP de los dos años; desempate por AUC mayor, Brier menor y nombre. La AP es average precision no interpolada, no área trapezoidal PR.
+Se fija una configuración por familia y un modelo principal antes de 2023. El orden observado en 2023 no cambia esa selección.
+Calibración sigmoide monótona y umbral se ajustan con predicciones OOF de 2021–2022, nunca con predicciones de entrenamiento ni con 2023.
+Umbral: máximo balanced accuracy en desarrollo; no se presupone que 0,5 sea la mejor decisión. Se informa también 0,5.
+Evaluación: reentrenar con todos los años disponibles hasta 2022 y predecir 2023, sin eval_set ni early stopping.
+
+DESARROLLO (AP y AUC son medias anuales)
+                  modelo      familia  AP_media  AUC_media  Brier_medio
+    RandomForest_natural RandomForest  0.549735   0.741338     0.176017
+ RandomForest_balanceada RandomForest  0.549638   0.741709     0.173679
+     LightGBM_balanceada     LightGBM  0.525948   0.726614     0.177912
+        LightGBM_natural     LightGBM  0.523351   0.723939     0.182760
+B4_frecuencia_suavizada5   Referencia  0.488660   0.698131     0.197347
+ LightGBM_solo_matricula     LightGBM  0.481435   0.707418     0.188410
+      B5_grado_matricula   Referencia  0.472843   0.698904     0.199153
+       Logistica_natural    Logistica  0.414252   0.665423     0.234113
+    Logistica_balanceada    Logistica  0.414192   0.665936     0.231650
+         B3_ultimo_grupo   Referencia  0.362626   0.610685     0.298243
+         B2_grado_previo   Referencia  0.298097   0.527184     0.206640
+          B1_prevalencia   Referencia  0.285604   0.500000     0.218747
+          B0_mayoritaria   Referencia  0.285604   0.500000     0.285604
+
+EVALUACIÓN 2023: CONFIGURACIONES Y UMBRALES YA FIJADOS
+Métricas entre 0 y 1; precisión es TP/(TP+FP), sensibilidad TP/(TP+FN). Balanced accuracy promedia sensibilidad y especificidad.
+                  modelo   umbral  ROC_AUC       AP  exactitud  exactitud_balanceada  precision  sensibilidad  especificidad       F1    Brier
+          B0_mayoritaria 0.500000 0.500000 0.315245   0.684755              0.500000   0.000000      0.000000       1.000000 0.000000 0.315245
+B4_frecuencia_suavizada5 0.336457 0.729479 0.573139   0.730076              0.660007   0.590190      0.470381       0.849633 0.523519 0.185663
+     LightGBM_balanceada 0.281762 0.770059 0.634976   0.595046              0.664339   0.428439      0.851865       0.476813 0.570134 0.174261
+       Logistica_natural 0.303484 0.749256 0.598086   0.455652              0.588542   0.361472      0.948178       0.228905 0.523407 0.201641
+    RandomForest_natural 0.281579 0.767454 0.636863   0.645083              0.681284   0.462643      0.779254       0.583314 0.580590 0.171181
+La mayoría sirve para reconocer exactitud aparente por desbalance. La AP de un score constante equivale a la prevalencia de esa población.
+No comparar las AP brutas de Secundaria y EBA como si tuvieran la misma prevalencia.
+
+EFECTO DEL UMBRAL EN EL MODELO PRINCIPAL
+Umbral 0,5: precisión 65.88%, sensibilidad 46.13%, especificidad 89.00%, F1 0.542668, balanced accuracy 0.675672.
+Umbral fijado 0.281579: precisión 46.26%, sensibilidad 77.93%, especificidad 58.33%, F1 0.580590, balanced accuracy 0.681284.
+Se alertan 53.10% de los grupos. Cambiar umbral cambia el compromiso entre falsas alertas y omisiones; no modifica la curva ROC ni el orden de puntuaciones.
+
+INCERTIDUMBRE: 1.000 RÉPLICAS POR SERVICIO
+              modelo              metrica  estimacion  IC95_inferior  IC95_superior  servicios  replicas
+RandomForest_natural                   AP    0.636863       0.625957       0.647929      15207      1000
+RandomForest_natural              ROC_AUC    0.767454       0.762089       0.772532      15207      1000
+RandomForest_natural exactitud_balanceada    0.681284       0.676614       0.685384      15207      1000
+RandomForest_natural                   F1    0.580590       0.573554       0.587614      15207      1000
+RandomForest_natural            precision    0.462643       0.454956       0.470188      15207      1000
+RandomForest_natural         sensibilidad    0.779254       0.771998       0.785909      15207      1000
+RandomForest_natural        especificidad    0.583314       0.576280       0.590468      15207      1000
+Diferencias pareadas frente a B4_frecuencia_suavizada5:
+              modelo               referencia              metrica  diferencia  IC95_inferior  IC95_superior  servicios  replicas
+RandomForest_natural B4_frecuencia_suavizada5                   AP    0.063724       0.059132       0.068108      15207      1000
+RandomForest_natural B4_frecuencia_suavizada5              ROC_AUC    0.037975       0.035126       0.040947      15207      1000
+RandomForest_natural B4_frecuencia_suavizada5 exactitud_balanceada    0.021277       0.016972       0.025628      15207      1000
+RandomForest_natural B4_frecuencia_suavizada5                   F1    0.057071       0.050839       0.063903      15207      1000
+RandomForest_natural B4_frecuencia_suavizada5            precision   -0.127548      -0.134035      -0.121102      15207      1000
+RandomForest_natural B4_frecuencia_suavizada5         sensibilidad    0.308873       0.301261       0.316438      15207      1000
+RandomForest_natural B4_frecuencia_suavizada5        especificidad   -0.266319      -0.271824      -0.260196      15207      1000
+Intervalos condicionales a modelos fijados; no incluyen selección, reentrenamiento, shocks anuales ni comparaciones múltiples. Se conservan juntos los grados de cada servicio.
+
+ENTRADAS Y DISPONIBILIDAD
+Matrícula, grado, composición por sexo y repetición, historia anterior de eventos/conteos/tasas y diez atributos censales del año previo.
+No se usan el desenlace contemporáneo, su indicador binario, sus componentes, retiro contemporáneo, identificadores como X, padrón posterior ni macros anuales.
+Los cuatro grados EBA se normalizan semánticamente; el prefijo 1-2/3/4/5 no se interpreta como grado consecutivo.
+Los modelos de regresión anteriores no se cargan ni se reutilizan. Las transformaciones nuevas se aprenden solo con cada ajuste.
+Logística y bosque usan imputación y one-hot. LightGBM usa categorías y faltantes nativos con vocabulario solo de ajuste.
+El bosque toma hasta 30.000 observaciones bootstrap por árbol desde toda la población de entrenamiento. No se reduce validación ni evaluación.
+Los pesos de clase pueden alterar probabilidades; la calibración OOF se comprueba en 2023 con Brier y curvas, sin recalibrar sobre prueba.
+
+LÍMITES
+Los años ya se habían inspeccionado: es una evaluación retrospectiva, no un holdout externo nuevo.
+El desenlace t exige observar retorno en t+1. La disponibilidad de etiquetas históricas antes del momento de alerta no está certificada.
+Los ceros agregados no permiten comprobar seguimiento individual completo. No se reetiquetan por el modelo.
+El diccionario contiene una salvedad para promoción guiada del último grado en 2020–2022 (Secundaria o equivalente de EBA). Se conserva esa definición de fuente; no se armonizan etiquetas sin evidencia administrativa adicional.
+El indicador cualquier desertor depende del tamaño del grupo, por eso N se conserva. No es el riesgo individual de un alumno.
+EBA aporta solo cuatro años, y en su primer corte el entrenamiento de 2020 carece de historia previa observada.
+
+ARCHIVOS Y USO
+modelo_principal.joblib contiene estimador, transformador/vocabulario, calibración y umbral.
+predicciones_modelo_principal_2023.csv.gz contiene probabilidades y clases de los grupos evaluados.
+metricas_evaluacion_2023.csv incluye todas las familias, referencias y ambos umbrales.
+diagnostico_modelo_principal.csv muestra resultados por grado, matrícula e historia; calibracion_2023.csv muestra deciles.
+Para datos nuevos ya preparados según contrato_variables.json, usar predecir_clasificacion.py; las etiquetas actuales no son necesarias como entrada.
+Las fuentes y los estudios anteriores permanecen intactos; huellas protegidas en el protocolo y verificaciones finales.
+
+FUENTES METODOLÓGICAS
+scikit-learn, umbrales y separación del entrenamiento: https://scikit-learn.org/stable/modules/classification_threshold.html
+scikit-learn, average precision: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html
+scikit-learn, balanced accuracy: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html
+scikit-learn, calibración: https://scikit-learn.org/stable/modules/calibration.html
+LightGBM, LGBMClassifier y pesos: https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.LGBMClassifier.html
+Definición local de la deserción: 04_resultados/auditoria_base/definiciones_diccionario_local.json.

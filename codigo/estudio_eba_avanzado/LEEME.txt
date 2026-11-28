@@ -1,0 +1,24 @@
+ESTUDIO SEPARADO DE EBA AVANZADO
+
+Ejecutar desde la raíz de TESIS_ENTREGA_LIMPIA_20261127:
+python -B 03_codigo/estudio_eba_avanzado/estudio_eba.py --etapa todo
+python -B 03_codigo/estudio_eba_avanzado/verificar_estudio.py
+
+Requiere las dependencias de 03_codigo/flujo_principal/requirements_modelado.txt.
+La preparación y la selección fijada se conservan al reanudar la ejecución.
+Las salidas se guardan en 04_resultados/estudio_eba_avanzado_20261127.
+Abrir INFORME_ESTUDIO_EBA.txt y metricas_evaluacion_2023.csv en esa carpeta.
+
+Este código conserva los originales y los modelos de Secundaria. La nueva
+carpeta tiene su propio manifiesto; el manifiesto de la entrega original no
+se modifica para incorporar este estudio posterior.
+
+Se usan todas las 20.450 filas EBA de 2020–2023. Las etiquetas son originales.
+Se normaliza el orden semántico de los cuatro grados, sin reinterpretar los
+prefijos fuente 1-2/3/4/5 como grados consecutivos.
+La evaluación es retrospectiva y no acredita disponibilidad prospectiva de
+los desenlaces históricos. 2024 no se usa por etiqueta incompleta.
+
+Las familias, configuraciones, criterios y huellas están fijados en
+protocolo_antes_modelar.json, generado antes de entrenar. El ganador se
+elige con 2021–2022 y se conserva al evaluar 2023.

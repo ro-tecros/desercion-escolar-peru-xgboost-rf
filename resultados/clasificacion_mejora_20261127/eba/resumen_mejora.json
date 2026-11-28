@@ -1,0 +1,37 @@
+{
+  "poblacion": "eba",
+  "seleccionado": "Mezcla_RF_compacto_suave_control75",
+  "original": {
+    "ROC_AUC": 0.7899779536031531,
+    "AP": 0.8777094367562657,
+    "exactitud": 0.7329700272479565,
+    "exactitud_balanceada": 0.720086782103238,
+    "precision": 0.8163526030022357,
+    "sensibilidad": 0.7623024157470921,
+    "F1": 0.7884022208513264,
+    "F1_macro": 0.7132939374298826,
+    "umbral": 0.6207748676464369
+  },
+  "mejora": {
+    "ROC_AUC": 0.7897799620892199,
+    "AP": 0.8773022577290511,
+    "exactitud": 0.7333592837680031,
+    "exactitud_balanceada": 0.694186651696169,
+    "precision": 0.7806396829889612,
+    "sensibilidad": 0.8225469728601252,
+    "F1": 0.8010455997676444,
+    "F1_macro": 0.69845790312866,
+    "umbral": 0.5104091359854015
+  },
+  "variacion": {
+    "ROC_AUC": -0.00019799151393329328,
+    "AP": -0.0004071790272145437,
+    "exactitud": 0.00038925652004662137,
+    "exactitud_balanceada": -0.025900130407068955,
+    "precision": -0.03571292001327442,
+    "sensibilidad": 0.060244557113033115,
+    "F1": 0.01264337891631806,
+    "F1_macro": -0.0148360343012226
+  },
+  "resultado_retrospectivo": true
+}

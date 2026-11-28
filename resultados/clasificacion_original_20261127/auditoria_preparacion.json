@@ -1,0 +1,40 @@
+{
+  "secundaria": {
+    "filas": 639704,
+    "servicios": 16180,
+    "grupos": 79074,
+    "duplicados_clave": 0,
+    "objetivo_igual_a_D_mayor_cero": true,
+    "objetivo_igual_a_marcador_original": true,
+    "filas_eliminadas": 0,
+    "etiquetas_originales_modificadas": 0,
+    "predictores_por_bloque": {
+      "matricula": 12,
+      "completo": 54
+    },
+    "servicios_prueba_invariancia": 400,
+    "filas_prueba_invariancia": 16127,
+    "desenlace_actual_no_cambia_sus_X": true,
+    "futuro_no_cambia_X_anteriores": true,
+    "historia_estrictamente_anterior_comprobada_en_toda_matriz": true
+  },
+  "eba": {
+    "filas": 20450,
+    "servicios": 1529,
+    "grupos": 5959,
+    "duplicados_clave": 0,
+    "objetivo_igual_a_D_mayor_cero": true,
+    "objetivo_igual_a_marcador_original": true,
+    "filas_eliminadas": 0,
+    "etiquetas_originales_modificadas": 0,
+    "predictores_por_bloque": {
+      "matricula": 12,
+      "completo": 54
+    },
+    "servicios_prueba_invariancia": 400,
+    "filas_prueba_invariancia": 5305,
+    "desenlace_actual_no_cambia_sus_X": true,
+    "futuro_no_cambia_X_anteriores": true,
+    "historia_estrictamente_anterior_comprobada_en_toda_matriz": true
+  }
+}

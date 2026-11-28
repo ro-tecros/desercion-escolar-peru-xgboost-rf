@@ -1,0 +1,9 @@
+{
+  "correcto": true,
+  "terminado_utc": "2026-11-27T22:41:18.534384+00:00",
+  "originales_intactos": true,
+  "etiquetas_y_filas_conservadas": true,
+  "modelos_recargados_sin_etiquetas_actuales": true,
+  "seleccion_y_umbral_solo_desarrollo": true,
+  "correlaciones_sin_desercion_actual_como_X": true
+}

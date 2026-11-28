@@ -1,0 +1,58 @@
+{
+  "RF_con_edad_y_geografia": {
+    "segundos": 12.6,
+    "n_entrenamiento": 419754
+  },
+  "RF_con_edad_previa_sin_edad_actual": {
+    "segundos": 12.0,
+    "n_entrenamiento": 419754
+  },
+  "RF_balanceado": {
+    "segundos": 12.8,
+    "n_entrenamiento": 419754
+  },
+  "RF_amplio": {
+    "segundos": 41.2,
+    "n_entrenamiento": 419754
+  },
+  "ExtraTrees": {
+    "segundos": 36.9,
+    "n_entrenamiento": 419754
+  },
+  "RF_con_puntaje_IsolationForest": {
+    "segundos": 51.0,
+    "n_entrenamiento": 419754
+  },
+  "RF_sin_outliers_IsolationForest": {
+    "segundos": 48.4,
+    "n_entrenamiento": 419754,
+    "removed": 4198
+  },
+  "LightGBM": {
+    "segundos": 5.7,
+    "n_entrenamiento": 419754
+  },
+  "LightGBM_amplio": {
+    "segundos": 13.1,
+    "n_entrenamiento": 419754
+  },
+  "SVM_RBF_Nystroem": {
+    "segundos": 26.9,
+    "n_entrenamiento": 419754,
+    "n_kernel": 200000
+  },
+  "TwinSVM_LS_Nystroem": {
+    "segundos": 10.9,
+    "n_entrenamiento": 419754,
+    "n_kernel": 200000
+  },
+  "IsolationForest_detector": {
+    "segundos": 11.9,
+    "n_entrenamiento": 419754
+  },
+  "OneClassSVM_detector": {
+    "segundos": 10.8,
+    "n_entrenamiento": 419754,
+    "n_kernel": 200000
+  }
+}

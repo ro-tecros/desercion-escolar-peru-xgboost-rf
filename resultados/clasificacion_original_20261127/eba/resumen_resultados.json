@@ -1,0 +1,31 @@
+{
+  "poblacion": "eba",
+  "modelo_elegido_con_desarrollo": "RandomForest_natural",
+  "referencia": "B5_grado_matricula",
+  "objetivo": "Grupo con al menos un desertor, no alumno individual ni tasa D/N.",
+  "evaluacion_2023": {
+    "n": 5138,
+    "positivos": 3353,
+    "umbral": 0.6207748676464369,
+    "ROC_AUC": 0.7899779536031531,
+    "AP": 0.8777094367562657,
+    "exactitud": 0.7329700272479565,
+    "exactitud_balanceada": 0.720086782103238,
+    "precision": 0.8163526030022357,
+    "sensibilidad": 0.7623024157470921,
+    "especificidad": 0.6778711484593838,
+    "F1": 0.7884022208513264,
+    "Brier": 0.17725999365649553,
+    "TN": 1210,
+    "FP": 575,
+    "FN": 797,
+    "TP": 2556
+  },
+  "diferencias_vs_referencia": {
+    "AP": 0.06145682083092552,
+    "ROC_AUC": 0.08098813638190139,
+    "exactitud_balanceada": 0.05771419214867579,
+    "F1": 0.054784662032441145
+  },
+  "retrospectivo": true
+}

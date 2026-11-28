@@ -1,0 +1,115 @@
+{
+  "fijado_utc": "2026-11-27T22:14:47.012464+00:00",
+  "seleccionado": "Mezcla_RF_compacto_suave_control75",
+  "definiciones": {
+    "Mezcla_RF_compacto_suave_control75": {
+      "tipo": "mezcla",
+      "candidato": "RF_compacto_suave",
+      "peso_control": 0.75
+    },
+    "Control_RF": {
+      "tipo": "control"
+    }
+  },
+  "calibradores": {
+    "Mezcla_RF_compacto_suave_control75": {
+      "a": 1.0482302605216594,
+      "b": 0.04623275176765359,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2022"
+    },
+    "Control_RF": {
+      "a": 1.0648039986077702,
+      "b": 0.012685126419976545,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2022"
+    }
+  },
+  "umbrales": {
+    "Mezcla_RF_compacto_suave_control75": 0.5104091359854015,
+    "Control_RF": 0.5425545357419339
+  },
+  "anios_calibracion_umbral": [
+    2022
+  ],
+  "recetas": [
+    {
+      "id": "RF_compacto",
+      "family": "RandomForest",
+      "block": "compacto",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 16,
+        "min_samples_leaf": 20,
+        "max_features": 0.5,
+        "bootstrap": true,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      "max_samples_per_tree": 20000,
+      "window": null,
+      "half_life": null
+    },
+    {
+      "id": "RF_compacto_suave",
+      "family": "RandomForest",
+      "block": "compacto",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 16,
+        "min_samples_leaf": 40,
+        "max_features": 0.5,
+        "bootstrap": true,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      "max_samples_per_tree": 20000,
+      "window": null,
+      "half_life": null
+    },
+    {
+      "id": "GBM_reciente",
+      "family": "LightGBM",
+      "block": "completo",
+      "params": {
+        "objective": "binary",
+        "n_estimators": 220,
+        "num_leaves": 15,
+        "learning_rate": 0.04,
+        "min_child_samples": 40,
+        "reg_lambda": 20,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "n_jobs": 2,
+        "verbosity": -1,
+        "metric": "None",
+        "class_weight": null
+      },
+      "window": 4,
+      "half_life": null
+    },
+    {
+      "id": "GBM_compacto_decaimiento",
+      "family": "LightGBM",
+      "block": "compacto",
+      "params": {
+        "objective": "binary",
+        "n_estimators": 220,
+        "num_leaves": 15,
+        "learning_rate": 0.04,
+        "min_child_samples": 40,
+        "reg_lambda": 20,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "n_jobs": 2,
+        "verbosity": -1,
+        "metric": "None",
+        "class_weight": null
+      },
+      "window": null,
+      "half_life": 2
+    }
+  ],
+  "criterio": "Mayor media anual AP 2021–2022; desempate AUC mayor, Brier menor, nombre. Incluye control; no adoptar un modelo peor en desarrollo.",
+  "evaluacion_2023_iniciada_al_fijar": false
+}

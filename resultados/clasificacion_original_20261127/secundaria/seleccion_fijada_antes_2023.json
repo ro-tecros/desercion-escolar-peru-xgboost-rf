@@ -1,0 +1,122 @@
+{
+  "fijado_utc": "2026-11-27T21:43:05.070686+00:00",
+  "poblacion": "secundaria",
+  "criterio": "Mayor media simple de AP anual en 2021 y 2022; desempate por ROC-AUC medio mayor, Brier medio menor y nombre. Seleccionar una receta por familia y un algoritmo principal por población. Comparar con mejor referencia AP de desarrollo.",
+  "principal": "RandomForest_natural",
+  "referencia": "B4_frecuencia_suavizada5",
+  "por_familia": {
+    "LightGBM": "LightGBM_balanceada",
+    "Logistica": "Logistica_natural",
+    "RandomForest": "RandomForest_natural"
+  },
+  "recetas_finales": [
+    {
+      "id": "LightGBM_balanceada",
+      "family": "LightGBM",
+      "block": "completo",
+      "params": {
+        "objective": "binary",
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.04,
+        "min_child_samples": 200,
+        "reg_lambda": 20,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "n_jobs": 2,
+        "verbosity": -1,
+        "metric": "None",
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "id": "Logistica_natural",
+      "family": "Logistica",
+      "block": "completo",
+      "params": {
+        "C": 0.1,
+        "l1_ratio": 0,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "tol": 1e-05,
+        "class_weight": null,
+        "random_state": 42
+      }
+    },
+    {
+      "id": "RandomForest_natural",
+      "family": "RandomForest",
+      "block": "completo",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 14,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      "max_samples_per_tree": 30000
+    }
+  ],
+  "calibradores": {
+    "LightGBM_balanceada": {
+      "a": 0.853509645220361,
+      "b": -0.07154413747720297,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "Logistica_natural": {
+      "a": 0.22425962444894976,
+      "b": -0.368779394553018,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "RandomForest_natural": {
+      "a": 1.2067976448855846,
+      "b": 0.5049353835214522,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "B0_mayoritaria": null,
+    "B1_prevalencia": {
+      "a": 0.0001,
+      "b": -0.9166649340444859,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "B2_grado_previo": {
+      "a": 0.3017970525477824,
+      "b": -0.57598171085143,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "B3_ultimo_grupo": {
+      "a": 0.020273950588818215,
+      "b": -0.6818449619413531,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "B4_frecuencia_suavizada5": {
+      "a": 1.0672333147858604,
+      "b": -0.5780456996782445,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "B5_grado_matricula": {
+      "a": 0.9229428725572758,
+      "b": -0.6393983796481532,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    }
+  },
+  "umbrales": {
+    "LightGBM_balanceada": 0.2817617332769634,
+    "Logistica_natural": 0.3034843092698581,
+    "RandomForest_natural": 0.28157933147040304,
+    "B0_mayoritaria": 0.5,
+    "B1_prevalencia": 0.1428146087754529,
+    "B2_grado_previo": 0.29531667551649265,
+    "B3_ultimo_grupo": 0.4013901352214809,
+    "B4_frecuencia_suavizada5": 0.33645667164645127,
+    "B5_grado_matricula": 0.2647242195327412
+  },
+  "anios_calibracion_y_umbral": [
+    2021,
+    2022
+  ],
+  "evaluacion_2023_iniciada_al_fijar": false
+}

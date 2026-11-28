@@ -1,0 +1,104 @@
+{
+  "fijado_utc": "2026-11-27T22:30:53.033932+00:00",
+  "seleccionado": "Control_RF",
+  "definiciones": {
+    "Control_RF": {
+      "tipo": "control"
+    }
+  },
+  "calibradores": {
+    "Control_RF": {
+      "a": 1.1235149692932587,
+      "b": 0.32560832258853734,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2022"
+    }
+  },
+  "umbrales": {
+    "Control_RF": 0.35449195104866177
+  },
+  "anios_calibracion_umbral": [
+    2022
+  ],
+  "recetas": [
+    {
+      "id": "RF_compacto",
+      "family": "RandomForest",
+      "block": "compacto",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 16,
+        "min_samples_leaf": 20,
+        "max_features": 0.5,
+        "bootstrap": true,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      "max_samples_per_tree": 20000,
+      "window": null,
+      "half_life": null
+    },
+    {
+      "id": "RF_reciente",
+      "family": "RandomForest",
+      "block": "compacto",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 16,
+        "min_samples_leaf": 20,
+        "max_features": 0.5,
+        "bootstrap": true,
+        "class_weight": null,
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      "max_samples_per_tree": 20000,
+      "window": 4,
+      "half_life": null
+    },
+    {
+      "id": "GBM_reciente",
+      "family": "LightGBM",
+      "block": "completo",
+      "params": {
+        "objective": "binary",
+        "n_estimators": 220,
+        "num_leaves": 15,
+        "learning_rate": 0.04,
+        "min_child_samples": 200,
+        "reg_lambda": 20,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "n_jobs": 2,
+        "verbosity": -1,
+        "metric": "None",
+        "class_weight": null
+      },
+      "window": 4,
+      "half_life": null
+    },
+    {
+      "id": "GBM_compacto_decaimiento",
+      "family": "LightGBM",
+      "block": "compacto",
+      "params": {
+        "objective": "binary",
+        "n_estimators": 220,
+        "num_leaves": 15,
+        "learning_rate": 0.04,
+        "min_child_samples": 200,
+        "reg_lambda": 20,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "n_jobs": 2,
+        "verbosity": -1,
+        "metric": "None",
+        "class_weight": null
+      },
+      "window": null,
+      "half_life": 2
+    }
+  ],
+  "criterio": "Mayor media anual AP 2021–2022; desempate AUC mayor, Brier menor, nombre. Incluye control; no adoptar un modelo peor en desarrollo.",
+  "evaluacion_2023_iniciada_al_fijar": false
+}

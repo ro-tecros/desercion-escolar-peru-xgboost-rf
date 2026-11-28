@@ -1,0 +1,12 @@
+{
+  "fecha_utc": "2026-11-27T21:30:03.162215+00:00",
+  "motivo": "La primera matriz de confusión de EBA repetía texto largo dentro de cada celda.",
+  "cambio": "Acortar rótulos a conteos y porcentajes, aclarar denominador por fila y usar nombres legibles de familias en figuras.",
+  "modificacion_del_modelado": false,
+  "modificacion_de_predicciones": false,
+  "codigo_presentacion_sha256": "389d00b19e6cb48434b6d7357cd3f673665f2e74d3bc2013ff5800c790a941c9",
+  "aplicado_utc": "2026-11-27T21:52:08.591786+00:00",
+  "nota_metodologica": "Se explicita la salvedad original de promoción guiada 2020–2022, sin cambiar etiquetas.",
+  "modelos_reentrenados_para_presentacion": 0,
+  "predicciones_modificadas": 0
+}

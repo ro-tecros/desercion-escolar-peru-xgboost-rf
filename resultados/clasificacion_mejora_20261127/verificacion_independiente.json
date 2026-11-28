@@ -1,0 +1,38 @@
+{
+  "correcto": true,
+  "poblaciones": {
+    "secundaria": {
+      "filas_evaluacion": 74006,
+      "clase_reconstruida_desde_componentes": true,
+      "seleccion_recalculada_solo_2021_2022": true,
+      "umbrales_optimos_macroF1_2022": {
+        "Control_RF": 0.666647348403347
+      },
+      "ajustes_temporales_sin_2023": true,
+      "max_error_AP_desarrollo": 0.0,
+      "max_error_metricas": 0.0,
+      "max_error_recarga": 0.0,
+      "max_error_correlacion": 0.0,
+      "muestra_importancia": 12000,
+      "prediccion_sin_D_tasa_ni_clase_actual": true
+    },
+    "eba": {
+      "filas_evaluacion": 5138,
+      "clase_reconstruida_desde_componentes": true,
+      "seleccion_recalculada_solo_2021_2022": true,
+      "umbrales_optimos_macroF1_2022": {
+        "Mezcla_RF_compacto_suave_control75": 0.7423995861942647,
+        "Control_RF": 0.7409882330307096
+      },
+      "ajustes_temporales_sin_2023": true,
+      "max_error_AP_desarrollo": 0.0,
+      "max_error_metricas": 0.0,
+      "max_error_recarga": 0.0,
+      "max_error_correlacion": 0.0,
+      "muestra_importancia": 5138,
+      "prediccion_sin_D_tasa_ni_clase_actual": true
+    }
+  },
+  "originales_intactos": true,
+  "comparacion_2023_retrospectiva": true
+}

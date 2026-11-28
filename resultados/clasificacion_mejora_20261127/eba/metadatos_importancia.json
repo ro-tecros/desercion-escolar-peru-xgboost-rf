@@ -1,0 +1,10 @@
+{
+  "n": 5138,
+  "n_evaluacion_completa": 5138,
+  "AP_base": 0.8773022577290511,
+  "AUC_base": 0.7897799620892199,
+  "anio": 2023,
+  "muestra_solo_explicacion": true,
+  "modelo": "Mezcla_RF_compacto_suave_control75",
+  "precaucion": "Descriptivo del modelo fijado; sin causalidad. SD refleja permutaciones, no IC. Correlacionadas pueden sustituirse; bloque conserva relaciones internas."
+}

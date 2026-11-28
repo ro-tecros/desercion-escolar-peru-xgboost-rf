@@ -1,0 +1,632 @@
+{
+  "creado_utc": "2026-11-27T21:20:46.464886+00:00",
+  "fuente": "02_bases_procesadas\\base_auditada_2015_2023.csv.gz",
+  "fuente_sha256": "cb18c1f6838bdf89026791296c098c7380f4f8c625999281c9bd3b5dbf153017",
+  "tarea": "Dos clasificadores binarios independientes: Secundaria y EBA avanzado.",
+  "objetivo": "clase_desercion = I(desertores > 0), reconstruida desde cuatro componentes originales; 0 si D=0.",
+  "unidad": "Servicio educativo × grado × año; no hay etiquetas individuales de alumnos.",
+  "probabilidades": "P(al menos un desertor en el grupo). No son tasas D/N ni se multiplican por matrícula para estimar desertores.",
+  "datos": {
+    "secundaria": {
+      "filas": 639704,
+      "contrato": {
+        "bloques": {
+          "matricula": [
+            "grado",
+            "anio",
+            "total_alumnos",
+            "log_matricula",
+            "fraccion_mujeres",
+            "fraccion_repetidores",
+            "ctx_log_matricula",
+            "ctx_fraccion_grado",
+            "ctx_fraccion_mujeres",
+            "ctx_fraccion_repetidores",
+            "ctx_n_grados",
+            "ctx_cv"
+          ],
+          "completo": [
+            "grado",
+            "anio",
+            "total_alumnos",
+            "log_matricula",
+            "fraccion_mujeres",
+            "fraccion_repetidores",
+            "ctx_log_matricula",
+            "ctx_fraccion_grado",
+            "ctx_fraccion_mujeres",
+            "ctx_fraccion_repetidores",
+            "ctx_n_grados",
+            "ctx_cv",
+            "hist_n_obs",
+            "hist_ultimo_anio",
+            "hist_brecha",
+            "hist_ultima_clase",
+            "hist_ultima_tasa",
+            "hist_acum_D",
+            "hist_acum_N",
+            "hist_acum_retiro",
+            "hist_acum_repetidor",
+            "hist_acum_eventos",
+            "hist_tasa_ponderada",
+            "hist_frecuencia",
+            "hist_media_tasa3",
+            "hist_media_clase3",
+            "hist_delta_tasa",
+            "hist_lag1_clase",
+            "hist_lag1_tasa",
+            "hist_lag1_N",
+            "hist_tiene_lag1",
+            "hist_delta_log_N",
+            "hist_servicio_tasa_lag1",
+            "hist_servicio_N_lag1",
+            "hist_servicio_eventos_lag1",
+            "hist_grado_prob",
+            "hist_grado_tasa",
+            "hist_grado_prob_ultimo",
+            "hist_frecuencia_suavizada5",
+            "hist_tasa_suavizada50",
+            "hist_cohorte_clase",
+            "hist_cohorte_tasa",
+            "hist_cohorte_N",
+            "infra_previa_01",
+            "infra_previa_02",
+            "infra_previa_03",
+            "infra_previa_04",
+            "infra_previa_05",
+            "infra_previa_06",
+            "infra_previa_07",
+            "infra_previa_08",
+            "infra_previa_09",
+            "infra_previa_10",
+            "infra_tiene_lag1"
+          ]
+        },
+        "categoricas": [
+          "grado",
+          "infra_previa_01",
+          "infra_previa_02",
+          "infra_previa_03",
+          "infra_previa_04",
+          "infra_previa_05",
+          "infra_previa_06",
+          "infra_previa_07",
+          "infra_previa_08",
+          "infra_previa_09",
+          "infra_previa_10"
+        ],
+        "infraestructura": {
+          "san_fis_fiscal": "infra_previa_01",
+          "acceso_internet": "infra_previa_02",
+          "tiene_3_servbasicos": "infra_previa_03",
+          "sshh_estado": "infra_previa_04",
+          "carpeta": "infra_previa_05",
+          "pizarra": "infra_previa_06",
+          "tipodeabastecimientodeagua": "infra_previa_07",
+          "tipodeabastecimientodeenergíaelé": "infra_previa_08",
+          "tipodeconexiónadesagüe": "infra_previa_09",
+          "conectividad": "infra_previa_10"
+        },
+        "objetivo": "clase_desercion",
+        "definicion": "1 si desertores>0; 0 si desertores=0",
+        "unidad": "Servicio educativo × grado × año",
+        "variables_no_X": [
+          "_fila_csv",
+          "cod_mod",
+          "anexo",
+          "desertores",
+          "tasa_desercion",
+          "clase_desercion",
+          "hubo_desercion",
+          "retiro"
+        ],
+        "significado_probabilidad": "Probabilidad de al menos una deserción en el grupo, no porcentaje de alumnos desertores.",
+        "mapa_grados": {
+          "2. SEGUNDO": 2,
+          "1. PRIMERO": 1,
+          "4. CUARTO": 4,
+          "5. QUINTO": 5,
+          "3. TERCERO": 3
+        }
+      },
+      "candidatos": [
+        {
+          "id": "Logistica_natural",
+          "family": "Logistica",
+          "block": "completo",
+          "params": {
+            "C": 0.1,
+            "l1_ratio": 0,
+            "solver": "lbfgs",
+            "max_iter": 1000,
+            "tol": 1e-05,
+            "class_weight": null,
+            "random_state": 42
+          }
+        },
+        {
+          "id": "RandomForest_natural",
+          "family": "RandomForest",
+          "block": "completo",
+          "params": {
+            "n_estimators": 160,
+            "max_depth": 14,
+            "min_samples_leaf": 30,
+            "max_features": "sqrt",
+            "bootstrap": true,
+            "class_weight": null,
+            "random_state": 42,
+            "n_jobs": 2
+          },
+          "max_samples_per_tree": 30000
+        },
+        {
+          "id": "LightGBM_natural",
+          "family": "LightGBM",
+          "block": "completo",
+          "params": {
+            "objective": "binary",
+            "n_estimators": 300,
+            "num_leaves": 15,
+            "learning_rate": 0.04,
+            "min_child_samples": 200,
+            "reg_lambda": 20,
+            "colsample_bytree": 0.8,
+            "random_state": 42,
+            "n_jobs": 2,
+            "verbosity": -1,
+            "metric": "None",
+            "class_weight": null
+          }
+        },
+        {
+          "id": "Logistica_balanceada",
+          "family": "Logistica",
+          "block": "completo",
+          "params": {
+            "C": 0.1,
+            "l1_ratio": 0,
+            "solver": "lbfgs",
+            "max_iter": 1000,
+            "tol": 1e-05,
+            "class_weight": "balanced",
+            "random_state": 42
+          }
+        },
+        {
+          "id": "RandomForest_balanceada",
+          "family": "RandomForest",
+          "block": "completo",
+          "params": {
+            "n_estimators": 160,
+            "max_depth": 14,
+            "min_samples_leaf": 30,
+            "max_features": "sqrt",
+            "bootstrap": true,
+            "class_weight": "balanced_subsample",
+            "random_state": 42,
+            "n_jobs": 2
+          },
+          "max_samples_per_tree": 30000
+        },
+        {
+          "id": "LightGBM_balanceada",
+          "family": "LightGBM",
+          "block": "completo",
+          "params": {
+            "objective": "binary",
+            "n_estimators": 300,
+            "num_leaves": 15,
+            "learning_rate": 0.04,
+            "min_child_samples": 200,
+            "reg_lambda": 20,
+            "colsample_bytree": 0.8,
+            "random_state": 42,
+            "n_jobs": 2,
+            "verbosity": -1,
+            "metric": "None",
+            "class_weight": "balanced"
+          }
+        },
+        {
+          "id": "LightGBM_solo_matricula",
+          "family": "LightGBM",
+          "block": "matricula",
+          "params": {
+            "objective": "binary",
+            "n_estimators": 300,
+            "num_leaves": 15,
+            "learning_rate": 0.04,
+            "min_child_samples": 200,
+            "reg_lambda": 20,
+            "colsample_bytree": 0.8,
+            "random_state": 42,
+            "n_jobs": 2,
+            "verbosity": -1,
+            "metric": "None",
+            "class_weight": null
+          }
+        }
+      ]
+    },
+    "eba": {
+      "filas": 20450,
+      "contrato": {
+        "bloques": {
+          "matricula": [
+            "grado",
+            "anio",
+            "total_alumnos",
+            "log_matricula",
+            "fraccion_mujeres",
+            "fraccion_repetidores",
+            "ctx_log_matricula",
+            "ctx_fraccion_grado",
+            "ctx_fraccion_mujeres",
+            "ctx_fraccion_repetidores",
+            "ctx_n_grados",
+            "ctx_cv"
+          ],
+          "completo": [
+            "grado",
+            "anio",
+            "total_alumnos",
+            "log_matricula",
+            "fraccion_mujeres",
+            "fraccion_repetidores",
+            "ctx_log_matricula",
+            "ctx_fraccion_grado",
+            "ctx_fraccion_mujeres",
+            "ctx_fraccion_repetidores",
+            "ctx_n_grados",
+            "ctx_cv",
+            "hist_n_obs",
+            "hist_ultimo_anio",
+            "hist_brecha",
+            "hist_ultima_clase",
+            "hist_ultima_tasa",
+            "hist_acum_D",
+            "hist_acum_N",
+            "hist_acum_retiro",
+            "hist_acum_repetidor",
+            "hist_acum_eventos",
+            "hist_tasa_ponderada",
+            "hist_frecuencia",
+            "hist_media_tasa3",
+            "hist_media_clase3",
+            "hist_delta_tasa",
+            "hist_lag1_clase",
+            "hist_lag1_tasa",
+            "hist_lag1_N",
+            "hist_tiene_lag1",
+            "hist_delta_log_N",
+            "hist_servicio_tasa_lag1",
+            "hist_servicio_N_lag1",
+            "hist_servicio_eventos_lag1",
+            "hist_grado_prob",
+            "hist_grado_tasa",
+            "hist_grado_prob_ultimo",
+            "hist_frecuencia_suavizada5",
+            "hist_tasa_suavizada50",
+            "hist_cohorte_clase",
+            "hist_cohorte_tasa",
+            "hist_cohorte_N",
+            "infra_previa_01",
+            "infra_previa_02",
+            "infra_previa_03",
+            "infra_previa_04",
+            "infra_previa_05",
+            "infra_previa_06",
+            "infra_previa_07",
+            "infra_previa_08",
+            "infra_previa_09",
+            "infra_previa_10",
+            "infra_tiene_lag1"
+          ]
+        },
+        "categoricas": [
+          "grado",
+          "infra_previa_01",
+          "infra_previa_02",
+          "infra_previa_03",
+          "infra_previa_04",
+          "infra_previa_05",
+          "infra_previa_06",
+          "infra_previa_07",
+          "infra_previa_08",
+          "infra_previa_09",
+          "infra_previa_10"
+        ],
+        "infraestructura": {
+          "san_fis_fiscal": "infra_previa_01",
+          "acceso_internet": "infra_previa_02",
+          "tiene_3_servbasicos": "infra_previa_03",
+          "sshh_estado": "infra_previa_04",
+          "carpeta": "infra_previa_05",
+          "pizarra": "infra_previa_06",
+          "tipodeabastecimientodeagua": "infra_previa_07",
+          "tipodeabastecimientodeenergíaelé": "infra_previa_08",
+          "tipodeconexiónadesagüe": "infra_previa_09",
+          "conectividad": "infra_previa_10"
+        },
+        "objetivo": "clase_desercion",
+        "definicion": "1 si desertores>0; 0 si desertores=0",
+        "unidad": "Servicio educativo × grado × año",
+        "variables_no_X": [
+          "_fila_csv",
+          "cod_mod",
+          "anexo",
+          "desertores",
+          "tasa_desercion",
+          "clase_desercion",
+          "hubo_desercion",
+          "retiro"
+        ],
+        "significado_probabilidad": "Probabilidad de al menos una deserción en el grupo, no porcentaje de alumnos desertores.",
+        "mapa_grados": {
+          "4. Avanzado TERCERO": 3,
+          "1-2. Avanzado PRIMERO": 1,
+          "5. Avanzado CUARTO": 4,
+          "3. Avanzado SEGUNDO": 2
+        }
+      },
+      "candidatos": [
+        {
+          "id": "Logistica_natural",
+          "family": "Logistica",
+          "block": "completo",
+          "params": {
+            "C": 0.1,
+            "l1_ratio": 0,
+            "solver": "lbfgs",
+            "max_iter": 1000,
+            "tol": 1e-05,
+            "class_weight": null,
+            "random_state": 42
+          }
+        },
+        {
+          "id": "RandomForest_natural",
+          "family": "RandomForest",
+          "block": "completo",
+          "params": {
+            "n_estimators": 160,
+            "max_depth": 14,
+            "min_samples_leaf": 30,
+            "max_features": "sqrt",
+            "bootstrap": true,
+            "class_weight": null,
+            "random_state": 42,
+            "n_jobs": 2
+          },
+          "max_samples_per_tree": 30000
+        },
+        {
+          "id": "LightGBM_natural",
+          "family": "LightGBM",
+          "block": "completo",
+          "params": {
+            "objective": "binary",
+            "n_estimators": 300,
+            "num_leaves": 15,
+            "learning_rate": 0.04,
+            "min_child_samples": 50,
+            "reg_lambda": 20,
+            "colsample_bytree": 0.8,
+            "random_state": 42,
+            "n_jobs": 2,
+            "verbosity": -1,
+            "metric": "None",
+            "class_weight": null
+          }
+        },
+        {
+          "id": "Logistica_balanceada",
+          "family": "Logistica",
+          "block": "completo",
+          "params": {
+            "C": 0.1,
+            "l1_ratio": 0,
+            "solver": "lbfgs",
+            "max_iter": 1000,
+            "tol": 1e-05,
+            "class_weight": "balanced",
+            "random_state": 42
+          }
+        },
+        {
+          "id": "RandomForest_balanceada",
+          "family": "RandomForest",
+          "block": "completo",
+          "params": {
+            "n_estimators": 160,
+            "max_depth": 14,
+            "min_samples_leaf": 30,
+            "max_features": "sqrt",
+            "bootstrap": true,
+            "class_weight": "balanced_subsample",
+            "random_state": 42,
+            "n_jobs": 2
+          },
+          "max_samples_per_tree": 30000
+        },
+        {
+          "id": "LightGBM_balanceada",
+          "family": "LightGBM",
+          "block": "completo",
+          "params": {
+            "objective": "binary",
+            "n_estimators": 300,
+            "num_leaves": 15,
+            "learning_rate": 0.04,
+            "min_child_samples": 50,
+            "reg_lambda": 20,
+            "colsample_bytree": 0.8,
+            "random_state": 42,
+            "n_jobs": 2,
+            "verbosity": -1,
+            "metric": "None",
+            "class_weight": "balanced"
+          }
+        },
+        {
+          "id": "LightGBM_solo_matricula",
+          "family": "LightGBM",
+          "block": "matricula",
+          "params": {
+            "objective": "binary",
+            "n_estimators": 300,
+            "num_leaves": 15,
+            "learning_rate": 0.04,
+            "min_child_samples": 50,
+            "reg_lambda": 20,
+            "colsample_bytree": 0.8,
+            "random_state": 42,
+            "n_jobs": 2,
+            "verbosity": -1,
+            "metric": "None",
+            "class_weight": null
+          }
+        }
+      ]
+    }
+  },
+  "cortes_temporales": {
+    "secundaria": {
+      "2021": {
+        "ajuste": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020
+        ],
+        "n_ajuste": 419754,
+        "n_validacion": 72813
+      },
+      "2022": {
+        "ajuste": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "n_ajuste": 492567,
+        "n_validacion": 73131
+      },
+      "2023": {
+        "ajuste": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022
+        ],
+        "n_ajuste": 565698,
+        "n_validacion": 74006
+      }
+    },
+    "eba": {
+      "2021": {
+        "ajuste": [
+          2020
+        ],
+        "n_ajuste": 4498,
+        "n_validacion": 5453
+      },
+      "2022": {
+        "ajuste": [
+          2020,
+          2021
+        ],
+        "n_ajuste": 9951,
+        "n_validacion": 5361
+      },
+      "2023": {
+        "ajuste": [
+          2020,
+          2021,
+          2022
+        ],
+        "n_ajuste": 15312,
+        "n_validacion": 5138
+      }
+    }
+  },
+  "desarrollo": [
+    2021,
+    2022
+  ],
+  "evaluacion_final": 2023,
+  "seleccion": "Mayor media simple de AP anual en 2021 y 2022; desempate por ROC-AUC medio mayor, Brier medio menor y nombre. Seleccionar una receta por familia y un algoritmo principal por población. Comparar con mejor referencia AP de desarrollo.",
+  "AP": "Average precision no interpolada; no área trapezoidal PR. Comparar con prevalencia de la misma población.",
+  "referencias": [
+    "B0_mayoritaria",
+    "B1_prevalencia",
+    "B2_grado_previo",
+    "B3_ultimo_grupo",
+    "B4_frecuencia_suavizada5",
+    "B5_grado_matricula"
+  ],
+  "calibracion": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022, sin pesos; parámetros fijados antes de 2023. Corregir ponderaciones no garantiza calibración futura.",
+  "umbral": "Maximizar balanced accuracy sobre OOF calibradas 2021–2022; punto medio entre scores contiguos para estabilidad numérica; empate: más cercano a 0,5. Mantener también métricas con umbral 0,5. B0 mayoritaria conserva 0,5.",
+  "preprocesamiento": "Solo ajuste de cada corte: mediana/banderas y escala para logística; one-hot para logística/bosque; categorías nativas/vocabulario de ajuste y faltantes nativos en LightGBM.",
+  "desbalance": "Comparar distribución natural con pesos de clase balanced o balanced_subsample. Sin SMOTE, ni sobremuestreo sintético, ni balanceo de evaluación.",
+  "recursos": "Dos hilos. RF: 160 árboles, sqrt de variables por división, hasta 30.000 remuestras bootstrap por árbol desde todas las filas de entrenamiento; ningún muestreo de validación/prueba.",
+  "sin_early_stopping": true,
+  "sin_eval_set": true,
+  "sin_desenlace_contemporaneo_en_X": true,
+  "datos_excluidos": "2024 sin etiqueta completa; padrón posterior; macros anuales; edad normativa de Secundaria aplicada a EBA. Ningún modelo de regresión previo se reutiliza.",
+  "incertidumbre": "1.000 réplicas pareadas por servicio en 2023 para algoritmo principal y referencia; conservar grados juntos. Condicional a ajustes, sin selección/reentrenamiento, shocks anuales ni corrección múltiple.",
+  "limites": "Años ya inspeccionados: evaluación retrospectiva, no holdout externo nuevo. Deserción t se cierra con retorno t+1; año anterior no prueba publicación disponible. Ceros agregados no certifican seguimiento individual.",
+  "originales_protegidos": {
+    "02_bases_procesadas\\base_auditada_2015_2023.csv.gz": "cb18c1f6838bdf89026791296c098c7380f4f8c625999281c9bd3b5dbf153017",
+    "MANIFIESTO_ENTREGA.json": "9f6665909f111b81054dd8bbdb1e94061cdcba1c413b5519ec27de71d5e3b008",
+    "05_documentacion\\variables_por_modelo.json": "0bdc80e73f7dfbcbcda306c713e0381e5c3a92e577ea484dd9c0fd2ddf9deabd",
+    "04_resultados\\vigente\\modelos\\C55_control_2021.joblib": "772b18e847341abef789600c31747220d7edda2e3af07ee6ca63924eb3a4c49b",
+    "04_resultados\\vigente\\modelos\\C55_control_2022.joblib": "6cfdccb9738c76da375114db28b664be5cba5ca9622c75e02e416f81e09a91cb",
+    "04_resultados\\vigente\\modelos\\C55_control_2023.joblib": "72d693b29f7068f66ae43b7e6b636fdd5114ceb5b70aeb317428c2eb121a9bcc",
+    "04_resultados\\vigente\\modelos\\C62_contexto_previo_2021.joblib": "2a67a0386b53aaa98ed3f884f7f3d50d5dd089fe253e816ab4261989c10b258e",
+    "04_resultados\\vigente\\modelos\\C62_contexto_previo_2022.joblib": "5ae3ab760e8f5cd70337507baf868f84184f97233a71f350c9e741470a406110",
+    "04_resultados\\vigente\\modelos\\C62_contexto_previo_2023.joblib": "895044d9455031b2d1bf23712caed5cd483002199c57b1442352b5b176113a8e",
+    "04_resultados\\vigente\\modelos\\C73_edad_y_contexto_previos_2021.joblib": "8ff377f2ebfcb0d0edadf69a0911822ff4668f5442a907154deb95852bd035c3",
+    "04_resultados\\vigente\\modelos\\C73_edad_y_contexto_previos_2022.joblib": "167c4bd6703797053a84409b9325918d71ab6086cc1e44932472facb68f3fca5",
+    "04_resultados\\vigente\\modelos\\C73_edad_y_contexto_previos_2023.joblib": "c6f6f2710f72353e6a35d280adc80cba671737d9147d18cb0cda00949a791592",
+    "04_resultados\\vigente\\modelos\\C78_edad_actual_y_contexto_previo_2021.joblib": "e13cc5011759adf8ece2042a93038eddfb7f3c8b6e5ae9c4d3eb54fd86a5c3a8",
+    "04_resultados\\vigente\\modelos\\C78_edad_actual_y_contexto_previo_2022.joblib": "3bf1d1414350157ba147b8cdf5e80126a99079620ebe96a96a10916c8c165987",
+    "04_resultados\\vigente\\modelos\\C78_edad_actual_y_contexto_previo_2023.joblib": "96461fb6cc2b2fc249c34925156131968c4110dda68c1def07e82dbda49d4c5a",
+    "04_resultados\\estudio_eba_avanzado_20261127\\modelos\\evaluacion_2023\\LightGBM_fraccional_historia_infra_previa_compacto.joblib": "3ff57d6e07219f18419d4075a07b331d151269cdb28f3dd62333fe0514438c1c",
+    "04_resultados\\estudio_eba_avanzado_20261127\\modelos\\evaluacion_2023\\LightGBM_L2_historia_compacto.joblib": "e440cc2fe257a920245bf212d5e79bb1df1cb453c6b6821f7beea091da0a0f16",
+    "04_resultados\\estudio_eba_avanzado_20261127\\modelos\\evaluacion_2023\\Logit_historia_infra_previa_L20.01.joblib": "ee343c8f476f634b99a06aff2671fb6cc8d6531b4efe2d7a66c38fa99a757a49",
+    "04_resultados\\estudio_eba_avanzado_20261127\\modelos\\evaluacion_2023\\RF_historia_hoja30.joblib": "1913071781a5b6fb84cd541fb1b921c9f26f356ff92a57714a1cfeb23d86ec9f",
+    "04_resultados\\vigente\\metricas_anuales_y_conjuntas.csv": "2a871eafb3d2ebe23e92bc94e7ccff2afd7a9eaa702273b8331102e2af870722",
+    "04_resultados\\estudio_eba_avanzado_20261127\\manifest_sha256.json": "8c3d55af73d2278e2e6fa3c90058cb2624a5d138480e1cd200cc2b25fef0eece",
+    "03_codigo\\estudio_eba_avanzado\\estudio_eba.py": "962038660e7e34bb984c3e923bbc510b1c60be8160509de91989159fad00e64c",
+    "03_codigo\\estudio_eba_avanzado\\modelos_eba.py": "dd95e568918552d07bc368950e082924a21ec7f80a07fc405b4034e878e0aa21",
+    "03_codigo\\estudio_eba_avanzado\\verificar_estudio.py": "fa7295e1c4e1cf263d10753d9f0efc597c0a9658f11f40eb3c6949a133b92b67"
+  },
+  "codigo_antes_ajustes": {
+    "comun_clasificacion.py": "6316b559843d3f2ede12a897f65a9f2c494da53fb9dd5d2ab7751aced71ae689",
+    "estudio_clasificacion.py": "f3abd39dbfe9280d75e0bb30a4e08fa1a49abeb61ba347c1d06ef237906aaf84",
+    "predecir_clasificacion.py": "52916eb0f1c849ea4a1383d4290b97919fcbeb799a52a994643e7c798cc1c267",
+    "verificar_clasificacion.py": "346528822fe480720bd7b8dc1c87fad67ca4a71ec7090eb843ea5304e6ac5ef3"
+  },
+  "entorno": {
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.8.0"
+  }
+}

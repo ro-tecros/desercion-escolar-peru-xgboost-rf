@@ -1,0 +1,11 @@
+{
+  "filas_hasta2022": 565698,
+  "filas_2022": 73131,
+  "predictores_numericos": 43,
+  "sin_D_actual_ni_tasa_actual_en_correlaciones": true,
+  "faltantes": "Pares completos por variable; no se imputan ceros.",
+  "Pearson": "Correlación punto-biserial al ser la clase binaria.",
+  "Spearman": "Asociación monótona descriptiva.",
+  "categoricas": "V de Cramér y frecuencias por categoría; sin codificación numérica arbitraria.",
+  "limitacion": "Filas repetidas por servicio y varios años: no se informan p-valores i.i.d. ni causalidad."
+}

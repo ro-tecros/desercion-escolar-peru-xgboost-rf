@@ -1,0 +1,88 @@
+{
+  "fijado_utc": "2026-11-28T06:22:08+00:00",
+  "seleccionado": "ExtraTrees",
+  "criterio": "AP media 2021–2022",
+  "calibradores": {
+    "Control_RF": {
+      "a": 1.0648039986077702,
+      "b": 0.012685126419976545,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "RF_balanceado": {
+      "a": 1.0744192751740713,
+      "b": 0.19211831752787312,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "RF_amplio": {
+      "a": 0.9538181446279081,
+      "b": 0.08913999984758865,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "ExtraTrees": {
+      "a": 1.041436422955658,
+      "b": 0.06142922008838951,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "RF_con_puntaje_IsolationForest": {
+      "a": 0.9639981686981087,
+      "b": 0.11465387771689853,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "RF_sin_outliers_IsolationForest": {
+      "a": 0.9529931364419062,
+      "b": 0.08417365708227956,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "LightGBM": {
+      "a": 0.8422370704419524,
+      "b": 0.12501426951877728,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "LightGBM_amplio": {
+      "a": 0.6582398693590564,
+      "b": 0.09463810049236798,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "SVM_RBF_Nystroem": {
+      "a": 1.4803734325948663,
+      "b": 0.4274305525219837,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "TwinSVM_LS_Nystroem": {
+      "a": 1.470824812703227,
+      "b": 0.44176470116081273,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "IsolationForest_detector": {
+      "a": 0.5498777735198627,
+      "b": 0.38746664222987864,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "OneClassSVM_detector": {
+      "a": 0.4276380609898352,
+      "b": -0.2911690895712988,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    },
+    "Promedio_RF_amplio_LightGBM_amplio": {
+      "a": 0.8267220528048845,
+      "b": 0.08649754268536868,
+      "metodo": "Sigmoide monótona sobre logit de probabilidades OOF 2021–2022"
+    }
+  },
+  "umbrales": {
+    "Control_RF": 0.5425545357419339,
+    "RF_balanceado": 0.5248621580189816,
+    "RF_amplio": 0.5321722447846318,
+    "ExtraTrees": 0.5533147566813605,
+    "RF_con_puntaje_IsolationForest": 0.5170169554576136,
+    "RF_sin_outliers_IsolationForest": 0.5278701935185104,
+    "LightGBM": 0.5262836678114219,
+    "LightGBM_amplio": 0.5708483025467603,
+    "SVM_RBF_Nystroem": 0.5720411442030808,
+    "TwinSVM_LS_Nystroem": 0.5500196330377976,
+    "IsolationForest_detector": 0.5346032750857513,
+    "OneClassSVM_detector": 0.5668055020740217,
+    "Promedio_RF_amplio_LightGBM_amplio": 0.5345949609930958
+  },
+  "evaluacion_2023_iniciada": false
+}

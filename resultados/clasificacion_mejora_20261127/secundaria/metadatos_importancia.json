@@ -1,0 +1,10 @@
+{
+  "n": 12000,
+  "n_evaluacion_completa": 74006,
+  "AP_base": 0.6208139375678767,
+  "AUC_base": 0.7580508131660803,
+  "anio": 2023,
+  "muestra_solo_explicacion": true,
+  "modelo": "Control_RF",
+  "precaucion": "Descriptivo del modelo fijado; sin causalidad. SD refleja permutaciones, no IC. Correlacionadas pueden sustituirse; bloque conserva relaciones internas."
+}

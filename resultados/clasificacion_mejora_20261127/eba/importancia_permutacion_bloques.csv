@@ -1,0 +1,12 @@
+﻿bloque;variables;caida_AP;SD_AP;caida_AUC;repeticiones;n
+Historia de deserción del grupo;hist_ultima_clase, hist_ultima_tasa, hist_acum_D, hist_acum_eventos, hist_tasa_ponderada, hist_frecuencia, hist_media_tasa3, hist_media_clase3, hist_delta_tasa, hist_lag1_clase, hist_lag1_tasa, hist_frecuencia_suavizada5, hist_tasa_suavizada50;0.05676683339466815;0.0024685273216193153;0.08164200962222053;5;5138
+Tamaño actual del grupo y servicio;total_alumnos, log_matricula, ctx_log_matricula, ctx_fraccion_grado, ctx_n_grados, ctx_cv;0.04428447901558741;0.0019046327648334495;0.06149947244033316;5;5138
+Historia de deserción del servicio;hist_servicio_tasa_lag1, hist_servicio_eventos_lag1, hist_servicio_N_lag1;0.009303596213991905;0.0019236215774447315;0.011169127358667907;5;5138
+Infraestructura previa;infra_previa_01, infra_previa_02, infra_previa_03, infra_previa_04, infra_previa_05, infra_previa_06, infra_previa_07, infra_previa_08, infra_previa_09, infra_previa_10, infra_tiene_lag1;0.0021891123532053803;0.00046912210640924365;0.0022717061772516978;5;5138
+Matrícula histórica y cambios;hist_acum_N, hist_lag1_N, hist_delta_log_N;0.0020045008558790657;0.0003529808597703104;0.0026366454723852017;5;5138
+Grado y referencias del grado;grado, hist_grado_prob, hist_grado_tasa, hist_grado_prob_ultimo;0.001809115789328275;0.00158284678192602;-0.0007258018029758784;5;5138
+Grado anterior;hist_cohorte_clase, hist_cohorte_tasa, hist_cohorte_N;0.0017990415683999395;0.0006442098673317147;0.0012044901467894054;5;5138
+Repetición actual y anterior;fraccion_repetidores, ctx_fraccion_repetidores, hist_acum_repetidor;0.0014361866899169407;0.0006346747837758006;0.0009436091764472243;5;5138
+Composición por sexo;fraccion_mujeres, ctx_fraccion_mujeres;0.000675208326604726;0.00019983510767571902;0.0005566819629730712;5;5138
+Retiros históricos;hist_acum_retiro;6.36511377305915e-05;3.883094195726719e-05;4.825312170795293e-05;5;5138
+Cobertura y antigüedad de historia;hist_n_obs, hist_ultimo_anio, hist_brecha, hist_tiene_lag1, anio;2.1179275480864847e-05;5.738643180549462e-05;1.8211877653007136e-05;5;5138

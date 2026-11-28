@@ -1,0 +1,12 @@
+﻿bloque;variables;caida_AP;SD_AP;caida_AUC;repeticiones;n
+Historia de deserción del grupo;hist_ultima_clase, hist_ultima_tasa, hist_acum_D, hist_acum_eventos, hist_tasa_ponderada, hist_frecuencia, hist_media_tasa3, hist_media_clase3, hist_delta_tasa, hist_lag1_clase, hist_lag1_tasa, hist_frecuencia_suavizada5, hist_tasa_suavizada50;0.09171152589467668;0.0025516827592346717;0.047326231778965756;5;12000
+Tamaño actual del grupo y servicio;total_alumnos, log_matricula, ctx_log_matricula, ctx_fraccion_grado, ctx_n_grados, ctx_cv;0.07478403178726419;0.0011941475587814445;0.05529574055985222;5;12000
+Historia de deserción del servicio;hist_servicio_tasa_lag1, hist_servicio_eventos_lag1, hist_servicio_N_lag1;0.007992216586619704;0.0017852661786202366;0.00484970991990048;5;12000
+Matrícula histórica y cambios;hist_acum_N, hist_lag1_N, hist_delta_log_N;0.004916068398875195;0.0006906826977134821;0.0024023954960258774;5;12000
+Grado anterior;hist_cohorte_clase, hist_cohorte_tasa, hist_cohorte_N;0.004578370226910855;0.0011672449131877646;0.002608453237224917;5;12000
+Repetición actual y anterior;fraccion_repetidores, ctx_fraccion_repetidores, hist_acum_repetidor;0.002162475623825988;0.0005135876552491596;0.0022515849803713683;5;12000
+Infraestructura previa;infra_previa_01, infra_previa_02, infra_previa_03, infra_previa_04, infra_previa_05, infra_previa_06, infra_previa_07, infra_previa_08, infra_previa_09, infra_previa_10, infra_tiene_lag1;0.002100569158821952;0.00033266321543135464;0.0017248707467098167;5;12000
+Grado y referencias del grado;grado, hist_grado_prob, hist_grado_tasa, hist_grado_prob_ultimo;0.00040833285211165914;0.0005198883106489594;0.0006989983448990822;5;12000
+Retiros históricos;hist_acum_retiro;0.00011235803286560042;0.0001455212719676152;7.010440619130698e-05;5;12000
+Composición por sexo;fraccion_mujeres, ctx_fraccion_mujeres;-4.371780132816916e-05;0.0002204166658293776;-0.0001259692066839069;5;12000
+Cobertura y antigüedad de historia;hist_n_obs, hist_ultimo_anio, hist_brecha, hist_tiene_lag1, anio;-0.0001246472661351916;0.00018473595326065452;9.095399375418367e-05;5;12000

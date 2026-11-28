@@ -1,0 +1,224 @@
+{
+  "creado_utc": "2026-11-27T22:13:28.396680+00:00",
+  "objetivo": "Mejorar clasificación agregada con menor redundancia, adaptación temporal y umbral equilibrado.",
+  "etiqueta": "1 si D>0, 0 si D=0; mismas filas y etiquetas originales.",
+  "control": "RandomForest_natural de la versión inicial; se reutilizan sus modelos y scores como referencia congelada.",
+  "candidatos": {
+    "secundaria": [
+      {
+        "id": "RF_compacto",
+        "family": "RandomForest",
+        "block": "compacto",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 16,
+          "min_samples_leaf": 20,
+          "max_features": 0.5,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 2
+        },
+        "max_samples_per_tree": 20000,
+        "window": null,
+        "half_life": null
+      },
+      {
+        "id": "RF_reciente",
+        "family": "RandomForest",
+        "block": "compacto",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 16,
+          "min_samples_leaf": 20,
+          "max_features": 0.5,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 2
+        },
+        "max_samples_per_tree": 20000,
+        "window": 4,
+        "half_life": null
+      },
+      {
+        "id": "GBM_reciente",
+        "family": "LightGBM",
+        "block": "completo",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 220,
+          "num_leaves": 15,
+          "learning_rate": 0.04,
+          "min_child_samples": 200,
+          "reg_lambda": 20,
+          "colsample_bytree": 0.8,
+          "random_state": 42,
+          "n_jobs": 2,
+          "verbosity": -1,
+          "metric": "None",
+          "class_weight": null
+        },
+        "window": 4,
+        "half_life": null
+      },
+      {
+        "id": "GBM_compacto_decaimiento",
+        "family": "LightGBM",
+        "block": "compacto",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 220,
+          "num_leaves": 15,
+          "learning_rate": 0.04,
+          "min_child_samples": 200,
+          "reg_lambda": 20,
+          "colsample_bytree": 0.8,
+          "random_state": 42,
+          "n_jobs": 2,
+          "verbosity": -1,
+          "metric": "None",
+          "class_weight": null
+        },
+        "window": null,
+        "half_life": 2
+      }
+    ],
+    "eba": [
+      {
+        "id": "RF_compacto",
+        "family": "RandomForest",
+        "block": "compacto",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 16,
+          "min_samples_leaf": 20,
+          "max_features": 0.5,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 2
+        },
+        "max_samples_per_tree": 20000,
+        "window": null,
+        "half_life": null
+      },
+      {
+        "id": "RF_compacto_suave",
+        "family": "RandomForest",
+        "block": "compacto",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 16,
+          "min_samples_leaf": 40,
+          "max_features": 0.5,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 2
+        },
+        "max_samples_per_tree": 20000,
+        "window": null,
+        "half_life": null
+      },
+      {
+        "id": "GBM_reciente",
+        "family": "LightGBM",
+        "block": "completo",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 220,
+          "num_leaves": 15,
+          "learning_rate": 0.04,
+          "min_child_samples": 40,
+          "reg_lambda": 20,
+          "colsample_bytree": 0.8,
+          "random_state": 42,
+          "n_jobs": 2,
+          "verbosity": -1,
+          "metric": "None",
+          "class_weight": null
+        },
+        "window": 4,
+        "half_life": null
+      },
+      {
+        "id": "GBM_compacto_decaimiento",
+        "family": "LightGBM",
+        "block": "compacto",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 220,
+          "num_leaves": 15,
+          "learning_rate": 0.04,
+          "min_child_samples": 40,
+          "reg_lambda": 20,
+          "colsample_bytree": 0.8,
+          "random_state": 42,
+          "n_jobs": 2,
+          "verbosity": -1,
+          "metric": "None",
+          "class_weight": null
+        },
+        "window": null,
+        "half_life": 2
+      }
+    ]
+  },
+  "compacto": [
+    "grado",
+    "total_alumnos",
+    "fraccion_mujeres",
+    "fraccion_repetidores",
+    "ctx_log_matricula",
+    "ctx_fraccion_grado",
+    "ctx_cv",
+    "hist_ultima_clase",
+    "hist_frecuencia_suavizada5",
+    "hist_lag1_tasa",
+    "hist_tasa_ponderada",
+    "hist_cohorte_tasa",
+    "hist_delta_log_N",
+    "hist_servicio_eventos_lag1",
+    "hist_servicio_tasa_lag1",
+    "hist_n_obs",
+    "hist_brecha",
+    "hist_tiene_lag1",
+    "infra_previa_02",
+    "infra_previa_03"
+  ],
+  "mezclas": "Cada candidato nuevo se mezcla con el RF original, con pesos del control 0,25/0,50/0,75. Pesos fijados antes de nuevos ajustes.",
+  "desarrollo": "2021 y 2022, entrenar solo con años anteriores. Secundaria desde 2015; EBA desde 2020.",
+  "seleccion": "Mayor media anual AP 2021–2022; desempate AUC mayor, Brier menor, nombre. Incluye control; no adoptar un modelo peor en desarrollo.",
+  "calibracion": "Sigmoide monótona solo sobre OOF 2022 de la receta seleccionada, para reducir mezcla de distribuciones anuales.",
+  "umbral": "Máximo F1 macro (ambas clases) en OOF 2022, con sensibilidad mínima 0,50; empate más cercano a 0,5; puntos medios entre scores. No maximizar F1 positivo solamente.",
+  "comparacion_operativa": "Comparar original publicado, control con nueva calibración/umbral y receta seleccionada. Distinguir cambio de umbral de mejora de ranking.",
+  "evaluacion": "2023 retrospectivo: ya se observaron estos años. No constituye una nueva prueba independiente. No cambiar selección ni umbral con resultados 2023.",
+  "explicacion": "Correlaciones en datos hasta 2022, por año y tabla principal 2022. Permutación del modelo final en muestra estratificada de 2023, posterior a selección; no se realimenta la búsqueda.",
+  "correlacion": "Pearson/punto-biserial y Spearman con pares disponibles; V de Cramér y tasas para categorías. No codificar infraestructura arbitrariamente, no p-valores i.i.d. ni efectos causales.",
+  "importancia": "Caída de AP y AUC al permutar una variable (3 repeticiones) o un bloque (5). Hasta 12.000 filas estratificadas por grado/clase, solo para explicación. Métricas principales usan evaluación completa.",
+  "inferencia_importancia": "Desviación entre permutaciones no es intervalo de confianza causal; variables correlacionadas pueden sustituirse. Permutar bloques preserva sus relaciones internas.",
+  "original_inmutable": {
+    "MANIFIESTO_ENTREGA.json": "9f6665909f111b81054dd8bbdb1e94061cdcba1c413b5519ec27de71d5e3b008",
+    "02_bases_procesadas\\base_auditada_2015_2023.csv.gz": "cb18c1f6838bdf89026791296c098c7380f4f8c625999281c9bd3b5dbf153017",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\manifest_sha256.json": "3bf6c2b3333d5ae88227f96b63e7c5336b9f102bb4ce5cf25f4f5d2637e6973b",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\protocolo_antes_modelar.json": "8ac1159e1951bb807d9e753fd628a18497cad5ba8b10f8c1f7422475bd4c15d3",
+    "03_codigo\\clasificacion_secundaria_eba\\comun_clasificacion.py": "6316b559843d3f2ede12a897f65a9f2c494da53fb9dd5d2ab7751aced71ae689",
+    "03_codigo\\clasificacion_secundaria_eba\\estudio_clasificacion.py": "389d00b19e6cb48434b6d7357cd3f673665f2e74d3bc2013ff5800c790a941c9",
+    "03_codigo\\clasificacion_secundaria_eba\\predecir_clasificacion.py": "52916eb0f1c849ea4a1383d4290b97919fcbeb799a52a994643e7c798cc1c267",
+    "03_codigo\\clasificacion_secundaria_eba\\verificar_clasificacion.py": "d6ebf0643376b475489d956818d685235c94cfe93ea7995267e54acaef444d28",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\secundaria\\modelo_principal.joblib": "2180e220dd4627219d64b21723a5a8b51f4d5c57baddd2f730f81c6858ac375d",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\secundaria\\matriz_clasificacion.csv.gz": "e8062089f1e5e215e4cbfc76c9f39d1b03a4bdab4f29ca196c6891bcee3d91d0",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\secundaria\\seleccion_fijada_antes_2023.json": "7392136ab70d21c69bf3916ee2064b0e8fee32c2faea5411c654461c4e2cce58",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\secundaria\\metricas_evaluacion_2023.csv": "66053699fc482af4ad21f363f2452104149d0cab7e08e106c7e9e609d7bfdd4b",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\eba\\modelo_principal.joblib": "eecbf533196767bc0eaa18ca71db3fd4bbca328557e4b0926106ca0f703bf686",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\eba\\matriz_clasificacion.csv.gz": "b3a21a3e5106606a4150f496ba4f92bc1974456c28acce2a5d620a99a51a2117",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\eba\\seleccion_fijada_antes_2023.json": "ae4193d3234a19c5c2eb776c2602d92d6d249efa91c0c2e9c9c8680d31d3725f",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\eba\\metricas_evaluacion_2023.csv": "1d76026f8edfabf95b8a2ae35da5bd23a11c34078fbe922c09180090c8815d95"
+  },
+  "codigo_inicial": {
+    "comun_mejora.py": "0b35e8f616e0752382c26a87e534381173a391ffc2feb0f1d817a23ad9f6386c",
+    "correlaciones.py": "84ae6eb208910c60fd8636bf719d1a3e0e22b7ce742a07cae7a7a8605789b932",
+    "mejorar.py": "15717bb57e13d4807229b8bd5042cd2bf980199c2e11a040d2d1ea79bfbd833a"
+  }
+}

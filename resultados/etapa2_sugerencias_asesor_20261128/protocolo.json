@@ -1,0 +1,392 @@
+{
+  "creado_utc": "2026-11-28T06:21:49+00:00",
+  "objetivo": "Probar sugerencias del asesor (outliers, variantes de RF, SVM, Twin SVM, Isolation Forest, One-Class SVM) y variables de edad/contexto geográfico, con el mismo protocolo temporal de la clasificación vigente.",
+  "etiqueta": "1 si el grupo servicio×grado×año registra al menos un desertor; mismas filas y etiquetas.",
+  "candidatos": {
+    "secundaria": [
+      {
+        "id": "RF_con_edad_y_geografia",
+        "kind": "rf",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 14,
+          "min_samples_leaf": 30,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 30000,
+        "nota": "Mismo RF del control; solo se añaden edad y contexto geográfico previo."
+      },
+      {
+        "id": "RF_con_edad_previa_sin_edad_actual",
+        "kind": "rf",
+        "set": "ampliado_sin_edad_actual",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 14,
+          "min_samples_leaf": 30,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 30000,
+        "nota": "Sensibilidad: excluye la composición de edad del mismo año."
+      },
+      {
+        "id": "RF_balanceado",
+        "kind": "rf",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 14,
+          "min_samples_leaf": 30,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "class_weight": "balanced_subsample",
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 30000,
+        "nota": "Variante de Random Forest con pesos balanceados por árbol."
+      },
+      {
+        "id": "RF_amplio",
+        "kind": "rf",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Variante de Random Forest: más árboles, sin límite de profundidad, 30 % de variables por división."
+      },
+      {
+        "id": "ExtraTrees",
+        "kind": "et",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Variante aleatorizada de Random Forest (Geurts et al., 2006)."
+      },
+      {
+        "id": "RF_con_puntaje_IsolationForest",
+        "kind": "rf_iffeat",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Outliers: el puntaje de anomalía de Isolation Forest se añade como variable."
+      },
+      {
+        "id": "RF_sin_outliers_IsolationForest",
+        "kind": "rf_ifdrop",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Outliers: se excluye del entrenamiento el 1 % más anómalo; la validación no se toca."
+      },
+      {
+        "id": "LightGBM",
+        "kind": "lgbm",
+        "set": "ampliado",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 300,
+          "num_leaves": 15,
+          "learning_rate": 0.04,
+          "min_child_samples": 200,
+          "reg_lambda": 20,
+          "colsample_bytree": 0.8,
+          "random_state": 42,
+          "n_jobs": 12,
+          "verbosity": -1,
+          "metric": "None"
+        },
+        "nota": "Boosting con los parámetros del estudio original."
+      },
+      {
+        "id": "LightGBM_amplio",
+        "kind": "lgbm",
+        "set": "ampliado",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 700,
+          "num_leaves": 63,
+          "learning_rate": 0.03,
+          "min_child_samples": 100,
+          "reg_lambda": 10,
+          "colsample_bytree": 0.7,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "random_state": 42,
+          "n_jobs": 12,
+          "verbosity": -1,
+          "metric": "None"
+        },
+        "nota": "Boosting con más capacidad y submuestreo."
+      },
+      {
+        "id": "SVM_RBF_Nystroem",
+        "kind": "svm",
+        "set": "ampliado",
+        "params": {
+          "C": 0.1,
+          "componentes": 300
+        },
+        "nota": "SVM con kernel RBF aproximado (Nyström) y LinearSVC."
+      },
+      {
+        "id": "TwinSVM_LS_Nystroem",
+        "kind": "twin",
+        "set": "ampliado",
+        "params": {
+          "c1": 1.0,
+          "c2": 1.0,
+          "componentes": 300
+        },
+        "nota": "Twin SVM de mínimos cuadrados (Kumar y Gopal, 2009) sobre el mismo kernel aproximado."
+      },
+      {
+        "id": "IsolationForest_detector",
+        "kind": "if_solo",
+        "set": "ampliado",
+        "params": {},
+        "nota": "Detector de anomalías entrenado solo con grupos sin deserción."
+      },
+      {
+        "id": "OneClassSVM_detector",
+        "kind": "ocsvm",
+        "set": "ampliado",
+        "params": {
+          "nu": 0.1,
+          "componentes": 300
+        },
+        "nota": "One-Class SVM (SGD + Nyström) entrenado solo con grupos sin deserción."
+      }
+    ],
+    "eba": [
+      {
+        "id": "RF_balanceado",
+        "kind": "rf",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 160,
+          "max_depth": 14,
+          "min_samples_leaf": 30,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "class_weight": "balanced_subsample",
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 30000,
+        "nota": "Variante de Random Forest con pesos balanceados por árbol."
+      },
+      {
+        "id": "RF_amplio",
+        "kind": "rf",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Variante de Random Forest: más árboles, sin límite de profundidad, 30 % de variables por división."
+      },
+      {
+        "id": "ExtraTrees",
+        "kind": "et",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Variante aleatorizada de Random Forest (Geurts et al., 2006)."
+      },
+      {
+        "id": "RF_con_puntaje_IsolationForest",
+        "kind": "rf_iffeat",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Outliers: el puntaje de anomalía de Isolation Forest se añade como variable."
+      },
+      {
+        "id": "RF_sin_outliers_IsolationForest",
+        "kind": "rf_ifdrop",
+        "set": "ampliado",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 20,
+          "max_features": 0.3,
+          "bootstrap": true,
+          "class_weight": null,
+          "random_state": 42,
+          "n_jobs": 12
+        },
+        "max_samples": 60000,
+        "nota": "Outliers: se excluye del entrenamiento el 1 % más anómalo; la validación no se toca."
+      },
+      {
+        "id": "LightGBM",
+        "kind": "lgbm",
+        "set": "ampliado",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 300,
+          "num_leaves": 15,
+          "learning_rate": 0.04,
+          "min_child_samples": 50,
+          "reg_lambda": 20,
+          "colsample_bytree": 0.8,
+          "random_state": 42,
+          "n_jobs": 12,
+          "verbosity": -1,
+          "metric": "None"
+        },
+        "nota": "Boosting con los parámetros del estudio original."
+      },
+      {
+        "id": "LightGBM_amplio",
+        "kind": "lgbm",
+        "set": "ampliado",
+        "params": {
+          "objective": "binary",
+          "n_estimators": 700,
+          "num_leaves": 63,
+          "learning_rate": 0.03,
+          "min_child_samples": 30,
+          "reg_lambda": 10,
+          "colsample_bytree": 0.7,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "random_state": 42,
+          "n_jobs": 12,
+          "verbosity": -1,
+          "metric": "None"
+        },
+        "nota": "Boosting con más capacidad y submuestreo."
+      },
+      {
+        "id": "SVM_RBF_Nystroem",
+        "kind": "svm",
+        "set": "ampliado",
+        "params": {
+          "C": 0.1,
+          "componentes": 300
+        },
+        "nota": "SVM con kernel RBF aproximado (Nyström) y LinearSVC."
+      },
+      {
+        "id": "TwinSVM_LS_Nystroem",
+        "kind": "twin",
+        "set": "ampliado",
+        "params": {
+          "c1": 1.0,
+          "c2": 1.0,
+          "componentes": 300
+        },
+        "nota": "Twin SVM de mínimos cuadrados (Kumar y Gopal, 2009) sobre el mismo kernel aproximado."
+      },
+      {
+        "id": "IsolationForest_detector",
+        "kind": "if_solo",
+        "set": "ampliado",
+        "params": {},
+        "nota": "Detector de anomalías entrenado solo con grupos sin deserción."
+      },
+      {
+        "id": "OneClassSVM_detector",
+        "kind": "ocsvm",
+        "set": "ampliado",
+        "params": {
+          "nu": 0.1,
+          "componentes": 300
+        },
+        "nota": "One-Class SVM (SGD + Nyström) entrenado solo con grupos sin deserción."
+      }
+    ]
+  },
+  "promedio": {
+    "id": "Promedio_RF_amplio_LightGBM_amplio",
+    "parts": [
+      "RF_amplio",
+      "LightGBM_amplio"
+    ],
+    "nota": "Promedio simple de probabilidades, fijado antes de ver resultados."
+  },
+  "desarrollo": "Validación 2021 y 2022; cada ajuste usa solo años anteriores.",
+  "seleccion": "Mayor AP media 2021–2022; desempate AUC media. Incluye el control (RF original).",
+  "calibracion_umbral": "Sigmoide sobre 2022 de cada modelo; umbral de máximo F1 macro con sensibilidad >= 0,50 en 2022.",
+  "evaluacion": "2023 ya examinado: comparación retrospectiva. La selección se guarda antes y no cambia.",
+  "kernel": "SVM/Twin/One-Class: muestra estratificada fija de hasta 200000 filas de entrenamiento; Nyström 300 componentes.",
+  "edad": "Solo Secundaria. edad_actual = composición de edad del censo del mismo año (misma fuente y momento que la matrícula usada como predictor). Se reporta una sensibilidad sin ella.",
+  "originales_sha256": {
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\secundaria\\modelo_principal.joblib": "2180e220dd4627219d64b21723a5a8b51f4d5c57baddd2f730f81c6858ac375d",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\eba\\modelo_principal.joblib": "eecbf533196767bc0eaa18ca71db3fd4bbca328557e4b0926106ca0f703bf686",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\secundaria\\predicciones_modelo_principal_2023.csv.gz": "4b1bbb5dd87fe7ffc7273c576c358f2b03eec4a00cf2c27085d73b8727fc086c",
+    "04_resultados\\clasificacion_secundaria_eba_20261127\\eba\\predicciones_modelo_principal_2023.csv.gz": "3217075ab7d8cfa5a2b0e05179a5db52a5b2350083552eb8f788596454e13823",
+    "04_resultados\\mejora_clasificacion_correlaciones_20261127\\secundaria\\comparacion_2023.csv": "550e7dd420c6ce16f5e4d7febcc519286cdd185c3c65e7c6be8a536f2386c86c",
+    "04_resultados\\mejora_clasificacion_correlaciones_20261127\\eba\\comparacion_2023.csv": "cf12e89e10e3c416e0ebfee6b0ff06c197c78d65af91f6fb4d94ddd08514aacf"
+  },
+  "codigo_sha256": "6bea29c48c61f49609302bf431adb33e436041bdb895b416e0c68c7f5f1d7405"
+}

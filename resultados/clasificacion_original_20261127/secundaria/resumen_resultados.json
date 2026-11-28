@@ -1,0 +1,31 @@
+{
+  "poblacion": "secundaria",
+  "modelo_elegido_con_desarrollo": "RandomForest_natural",
+  "referencia": "B4_frecuencia_suavizada5",
+  "objetivo": "Grupo con al menos un desertor, no alumno individual ni tasa D/N.",
+  "evaluacion_2023": {
+    "n": 74006,
+    "positivos": 23330,
+    "umbral": 0.28157933147040304,
+    "ROC_AUC": 0.7674543045576316,
+    "AP": 0.6368633869092691,
+    "exactitud": 0.645082831121801,
+    "exactitud_balanceada": 0.6812838896473725,
+    "precision": 0.4626425081433225,
+    "sensibilidad": 0.7792541791684526,
+    "especificidad": 0.5833136001262925,
+    "F1": 0.580589531504487,
+    "Brier": 0.17118075820106676,
+    "TN": 29560,
+    "FP": 21116,
+    "FN": 5150,
+    "TP": 18180
+  },
+  "diferencias_vs_referencia": {
+    "AP": 0.0637238968340742,
+    "ROC_AUC": 0.037974894894663214,
+    "exactitud_balanceada": 0.021276666938347066,
+    "F1": 0.0570707832934384
+  },
+  "retrospectivo": true
+}

@@ -1,0 +1,37 @@
+{
+  "poblacion": "secundaria",
+  "seleccionado": "Control_RF",
+  "original": {
+    "ROC_AUC": 0.7674543045576316,
+    "AP": 0.6368633869092691,
+    "exactitud": 0.645082831121801,
+    "exactitud_balanceada": 0.6812838896473725,
+    "precision": 0.4626425081433225,
+    "sensibilidad": 0.7792541791684526,
+    "F1": 0.580589531504487,
+    "F1_macro": 0.6364873500166428,
+    "umbral": 0.28157933147040304
+  },
+  "mejora": {
+    "ROC_AUC": 0.7674543045576316,
+    "AP": 0.6368633869092691,
+    "exactitud": 0.7192389806231927,
+    "exactitud_balanceada": 0.6951855068636205,
+    "precision": 0.5475268176400476,
+    "sensibilidad": 0.6300900128589798,
+    "F1": 0.5859141456415162,
+    "F1_macro": 0.6867669957514366,
+    "umbral": 0.35449195104866177
+  },
+  "variacion": {
+    "ROC_AUC": 0.0,
+    "AP": 0.0,
+    "exactitud": 0.07415614950139171,
+    "exactitud_balanceada": 0.013901617216247941,
+    "precision": 0.08488430949672515,
+    "sensibilidad": -0.14916416630947282,
+    "F1": 0.005324614137029227,
+    "F1_macro": 0.05027964573479382
+  },
+  "resultado_retrospectivo": true
+}
